@@ -31,16 +31,31 @@
       height: 100%;
       overflow: hidden;
       position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
       inset: 0;
       background-color: #05080f;
       color: #f8fafc;
       font-family: var(--font-main);
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
       user-select: none;
+      -webkit-user-select: none;
+    }
+
+    button, [role="button"] {
+      touch-action: manipulation;
     }
 
     /* Full-bleed viewport shell sized accurately in JS for Galaxy Tab A & mobile browsers */
     #appShell {
       position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
       inset: 0;
       width: 100%;
       height: 100%;
@@ -53,7 +68,7 @@
     }
 
     #frameCanvas {
-      position: fixed;
+      position: absolute;
       top: 50%;
       left: 50%;
       width: 100%;
@@ -74,6 +89,10 @@
     /* Dual-layer crossfade photo stage */
     .slide-layer {
       position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
       inset: 0;
       width: 100%;
       height: 100%;
@@ -118,6 +137,10 @@
     /* Ambient scrim for guaranteed readability over any photo */
     .ambient-scrim {
       position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
       inset: 0;
       z-index: 5;
       pointer-events: none;
@@ -129,6 +152,10 @@
     /* Night dimming overlay */
     #dimOverlay {
       position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
       inset: 0;
       z-index: 18;
       background: #000000;
@@ -170,36 +197,76 @@
       opacity: 0.42;
     }
 
-    /* Exact stage-relative sizing so DateTime & Weather ALWAYS fit inside Galaxy Tab A & phone viewports */
+    /* Exact stage-relative pixel sizing computed in JS (safe for older Galaxy Tab A WebView/Samsung Internet) */
     #frameCanvas {
       --stage-w: 1280px;
       --stage-h: 800px;
+      --clock-hm-size: 96px;
+      --clock-sec-size: 32px;
+      --date-size: 22px;
+      --hud-pad-x: 32px;
+      --hud-pad-y: 26px;
+      --hud-gap: 24px;
+      --weather-w: 360px;
+      --weather-pad-x: 20px;
+      --weather-pad-y: 18px;
+    }
+
+    #topBar {
+      padding-top: max(12px, env(safe-area-inset-top));
+      padding-left: max(14px, env(safe-area-inset-left));
+      padding-right: max(14px, env(safe-area-inset-right));
     }
 
     .clock-hm {
-      font-size: clamp(2.5rem, min(calc(var(--stage-w) * 0.085), calc(var(--stage-h) * 0.16)), 6.2rem);
+      font-size: var(--clock-hm-size);
       line-height: 0.94;
       letter-spacing: -0.04em;
     }
 
     .clock-sec {
-      font-size: clamp(1.1rem, min(calc(var(--stage-w) * 0.03), calc(var(--stage-h) * 0.055)), 2.2rem);
+      font-size: var(--clock-sec-size);
       line-height: 1;
     }
 
     #dateText {
-      font-size: clamp(0.9rem, min(calc(var(--stage-w) * 0.022), calc(var(--stage-h) * 0.038)), 1.5rem);
+      font-size: var(--date-size);
+      line-height: 1.25;
     }
 
     #hudContainer {
-      padding: clamp(12px, calc(var(--stage-h) * 0.035), 32px) clamp(16px, calc(var(--stage-w) * 0.03), 36px);
-      gap: clamp(12px, calc(var(--stage-w) * 0.025), 28px);
+      padding-top: 24px;
+      padding-right: max(var(--hud-pad-x), env(safe-area-inset-right));
+      padding-bottom: max(var(--hud-pad-y), env(safe-area-inset-bottom));
+      padding-left: max(var(--hud-pad-x), env(safe-area-inset-left));
+      gap: var(--hud-gap);
+    }
+
+    #clockBlock {
+      flex: 1 1 auto;
+      min-width: 0;
     }
 
     #weatherCard {
-      width: min(370px, calc(var(--stage-w) * 0.44));
-      max-width: 100%;
-      padding: clamp(10px, calc(var(--stage-h) * 0.024), 20px) clamp(12px, calc(var(--stage-w) * 0.018), 22px);
+      flex: 0 0 auto;
+      width: var(--weather-w);
+      max-width: 48%;
+      padding: var(--weather-pad-y) var(--weather-pad-x);
+    }
+
+    #frameCanvas.compact-stage #topBar {
+      padding-top: max(10px, env(safe-area-inset-top));
+      padding-left: max(12px, env(safe-area-inset-left));
+      padding-right: max(12px, env(safe-area-inset-right));
+    }
+
+    #frameCanvas.compact-stage #tabRatioBadge {
+      display: none;
+    }
+
+    #frameCanvas.compact-stage #topBar button {
+      height: 34px;
+      min-width: 34px;
     }
 
     #frameCanvas.compact-stage #hourlyStrip {
@@ -209,15 +276,25 @@
 
     #frameCanvas.compact-stage #weatherTemp {
       font-size: 1.75rem;
+      line-height: 1.05;
     }
 
     #frameCanvas.compact-stage #weatherMainIcon {
-      width: 2.6rem;
-      height: 2.6rem;
+      width: 2.5rem;
+      height: 2.5rem;
     }
 
-    #frameCanvas.ultra-compact #hourlyStrip {
+    #frameCanvas.compact-stage #weatherCard {
+      border-radius: 18px;
+    }
+
+    #frameCanvas.ultra-compact #hourlyStrip,
+    #frameCanvas.ultra-compact #photoCaptionRow {
       display: none;
+    }
+
+    #frameCanvas.ultra-compact #weatherDesc {
+      font-size: 11px;
     }
 
     /* Custom subtle scrollbar for modal */
@@ -1563,11 +1640,22 @@
         el.frameCanvas.style.width = `${stageW}px`;
         el.frameCanvas.style.height = `${stageH}px`;
         el.frameCanvas.style.transform = transformStr;
+
+        const clampPx = (val, minVal, maxVal) => `${Math.round(Math.max(minVal, Math.min(maxVal, val)))}px`;
         el.frameCanvas.style.setProperty('--stage-w', `${stageW}px`);
         el.frameCanvas.style.setProperty('--stage-h', `${stageH}px`);
+        el.frameCanvas.style.setProperty('--clock-hm-size', clampPx(Math.min(stageW * 0.085, stageH * 0.16), 40, 100));
+        el.frameCanvas.style.setProperty('--clock-sec-size', clampPx(Math.min(stageW * 0.03, stageH * 0.055), 18, 36));
+        el.frameCanvas.style.setProperty('--date-size', clampPx(Math.min(stageW * 0.022, stageH * 0.038), 14, 24));
+        el.frameCanvas.style.setProperty('--hud-pad-y', clampPx(stageH * 0.035, 12, 32));
+        el.frameCanvas.style.setProperty('--hud-pad-x', clampPx(stageW * 0.03, 14, 36));
+        el.frameCanvas.style.setProperty('--hud-gap', clampPx(stageW * 0.025, 12, 28));
+        el.frameCanvas.style.setProperty('--weather-w', clampPx(stageW * 0.42, 240, 380));
+        el.frameCanvas.style.setProperty('--weather-pad-y', clampPx(stageH * 0.024, 10, 20));
+        el.frameCanvas.style.setProperty('--weather-pad-x', clampPx(stageW * 0.018, 12, 22));
 
-        el.frameCanvas.classList.toggle('compact-stage', stageH < 540 || stageW < 780);
-        el.frameCanvas.classList.toggle('ultra-compact', stageH < 360);
+        el.frameCanvas.classList.toggle('compact-stage', stageH < 560 || stageW < 860);
+        el.frameCanvas.classList.toggle('ultra-compact', stageH < 390);
       }
 
       async function toggleFullscreen() {
