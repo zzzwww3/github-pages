@@ -329,8 +329,325 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      background: rgba(2, 6, 23, 0.78);
+      padding: 14px;
+      background: rgba(2, 6, 23, 0.82);
+      box-sizing: border-box;
+    }
+
+    #settingsModal > div {
+      width: 100%;
+      max-width: 680px;
+      max-height: 92%;
+      display: flex;
+      flex-direction: column;
+      border-radius: 20px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      color: #f1f5f9;
+      box-sizing: border-box;
+    }
+
+    /* Modal Header */
+    #settingsModal > div > div:nth-child(1) {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      flex-shrink: 0;
+    }
+
+    #settingsModal > div > div:nth-child(1) h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    #settingsModal > div > div:nth-child(1) p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    #btnCloseSettings {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Modal Tabs */
+    #settingsModal > div > div:nth-child(2) {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      padding: 8px;
+      background: rgba(2, 6, 23, 0.6);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      flex-shrink: 0;
+    }
+
+    #settingsModal .tab-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #94a3b8;
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    #settingsModal .tab-btn.text-sky-200 {
+      background: rgba(14, 165, 233, 0.22);
+      border-color: rgba(56, 189, 248, 0.4);
+      color: #bae6fd;
+    }
+
+    /* Modal Body */
+    #settingsModal .modal-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 16px 18px;
+    }
+
+    #settingsModal .tab-panel > * + * {
+      margin-top: 14px;
+    }
+
+    #settingsModal .rounded-2xl {
+      border-radius: 14px;
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 14px;
+    }
+
+    #settingsModal h3 {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    #settingsModal p {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.45;
+    }
+
+    #settingsModal label {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    #settingsModal input[type="text"] {
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      border-radius: 10px;
+      background: rgba(2, 6, 23, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 9px 12px;
+      font-size: 13px;
+      color: #ffffff;
+      outline: none;
+    }
+
+    #settingsModal input[type="range"] {
+      width: 100%;
+      cursor: pointer;
+    }
+
+    #settingsModal button {
+      cursor: pointer;
+      color: #f8fafc;
+      font-family: inherit;
+    }
+
+    #settingsModal button[role="switch"] {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 48px;
+      height: 28px;
+      border-radius: 9999px;
+      border: none;
+      padding: 0;
+      flex-shrink: 0;
+      background: #334155;
+      transition: background 0.2s ease;
+    }
+
+    #settingsModal button[role="switch"][aria-checked="true"] {
+      background: #0ea5e9;
+    }
+
+    #settingsModal .toggle-knob {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #ffffff;
+      transform: translateX(4px);
+      transition: transform 0.2s ease;
+    }
+
+    #settingsModal button[role="switch"][aria-checked="true"] .toggle-knob {
+      transform: translateX(24px);
+    }
+
+    #settingsModal #btnConnectGooglePhotos,
+    #settingsModal #btnSearchLocation {
+      background: #0ea5e9;
+      color: #020617;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    #settingsModal #btnSaveClientId,
+    #settingsModal #btnUseCurrentGps,
+    #settingsModal #btnCopyOrigin,
+    #settingsModal #btnCancelPolling {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: #f8fafc;
+    }
+
+    #settingsModal #intervalOptions {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    #settingsModal #landscapeDirOptions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    #settingsModal .interval-btn,
+    #settingsModal .dir-btn {
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+    }
+
+    #settingsModal .interval-btn.text-sky-100,
+    #settingsModal .dir-btn.text-sky-100 {
+      background: rgba(14, 165, 233, 0.28);
+      border-color: rgba(56, 189, 248, 0.55);
+      color: #e0f2fe;
+    }
+
+    #settingsModal #photoThumbGrid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    #settingsModal #photoThumbGrid img {
+      width: 100%;
+      height: 76px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+
+    #settingsModal #presetRegionGrid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    #settingsModal #presetRegionGrid button {
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 12px;
+      text-align: left;
+    }
+
+    #settingsModal #locationSearchForm {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    #settingsModal #locationSearchForm input {
+      flex: 1 1 auto;
+    }
+
+    #settingsModal #googleStatusBox,
+    #settingsModal details {
+      margin-top: 10px;
+      border-radius: 10px;
+      background: rgba(2, 6, 23, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    #settingsModal svg {
+      width: 16px;
+      height: 16px;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    #frameCanvas.compact-stage #settingsModal {
+      padding: 8px;
+    }
+
+    #frameCanvas.compact-stage #settingsModal > div {
+      max-height: 96%;
+      border-radius: 14px;
+    }
+
+    #frameCanvas.compact-stage #settingsModal .modal-scroll {
+      padding: 12px;
+    }
+
+    #frameCanvas.compact-stage #settingsModal #photoThumbGrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #frameCanvas.compact-stage #settingsModal #presetRegionGrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     #toastBanner {
