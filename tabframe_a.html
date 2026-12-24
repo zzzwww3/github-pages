@@ -189,12 +189,44 @@
     }
 
     /* Softly dim top control bar when idle so controls remain always visible & tappable */
+    .hidden {
+      display: none !important;
+    }
+
     #topBar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 16px 8px;
+      opacity: 1;
+      visibility: visible;
       transition: opacity 0.35s ease;
     }
 
     #topBar.hud-hidden {
       opacity: 0.42;
+    }
+
+    #topBar button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      color: #f8fafc;
+      cursor: pointer;
+    }
+
+    #topBar svg,
+    #weatherCard svg,
+    #clockBlock svg {
+      display: block;
     }
 
     /* Exact stage-relative pixel sizing computed in JS (safe for older Galaxy Tab A WebView/Samsung Internet) */
@@ -212,52 +244,113 @@
       --weather-pad-y: 18px;
     }
 
-    #topBar {
-      padding-top: max(12px, env(safe-area-inset-top));
-      padding-left: max(14px, env(safe-area-inset-left));
-      padding-right: max(14px, env(safe-area-inset-right));
-    }
-
     .clock-hm {
+      font-size: 96px;
       font-size: var(--clock-hm-size);
       line-height: 0.94;
       letter-spacing: -0.04em;
+      color: #ffffff;
     }
 
     .clock-sec {
+      font-size: 32px;
       font-size: var(--clock-sec-size);
       line-height: 1;
+      color: #bae6fd;
     }
 
     #dateText {
+      font-size: 22px;
       font-size: var(--date-size);
       line-height: 1.25;
+      color: #f8fafc;
     }
 
     #hudContainer {
-      padding-top: 24px;
-      padding-right: max(var(--hud-pad-x), env(safe-area-inset-right));
-      padding-bottom: max(var(--hud-pad-y), env(safe-area-inset-bottom));
-      padding-left: max(var(--hud-pad-x), env(safe-area-inset-left));
-      gap: var(--hud-gap);
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 24px 32px 26px;
+      pointer-events: none;
+      opacity: 1;
+      visibility: visible;
     }
 
     #clockBlock {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
       flex: 1 1 auto;
       min-width: 0;
+      color: #f8fafc;
+      pointer-events: auto;
+      opacity: 1;
+      visibility: visible;
     }
 
     #weatherCard {
+      position: relative;
       flex: 0 0 auto;
+      width: 360px;
       width: var(--weather-w);
       max-width: 48%;
-      padding: var(--weather-pad-y) var(--weather-pad-x);
+      padding: 18px 20px;
+      border-radius: 22px;
+      color: #ffffff;
+      pointer-events: auto;
+      opacity: 1;
+      visibility: visible;
+    }
+
+    #hourlyStrip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      text-align: center;
+    }
+
+    #settingsModal {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(2, 6, 23, 0.78);
+    }
+
+    #toastBanner {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 12px);
+      z-index: 50;
+      padding: 10px 16px;
+      border-radius: 9999px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 13px;
+      white-space: nowrap;
+      pointer-events: none;
     }
 
     #frameCanvas.compact-stage #topBar {
-      padding-top: max(10px, env(safe-area-inset-top));
-      padding-left: max(12px, env(safe-area-inset-left));
-      padding-right: max(12px, env(safe-area-inset-right));
+      padding: 10px 12px 6px;
     }
 
     #frameCanvas.compact-stage #tabRatioBadge {
@@ -275,13 +368,13 @@
     }
 
     #frameCanvas.compact-stage #weatherTemp {
-      font-size: 1.75rem;
+      font-size: 28px;
       line-height: 1.05;
     }
 
     #frameCanvas.compact-stage #weatherMainIcon {
-      width: 2.5rem;
-      height: 2.5rem;
+      width: 40px;
+      height: 40px;
     }
 
     #frameCanvas.compact-stage #weatherCard {
@@ -1641,18 +1734,43 @@
         el.frameCanvas.style.height = `${stageH}px`;
         el.frameCanvas.style.transform = transformStr;
 
-        const clampPx = (val, minVal, maxVal) => `${Math.round(Math.max(minVal, Math.min(maxVal, val)))}px`;
+        const clampNum = (val, minVal, maxVal) => Math.round(Math.max(minVal, Math.min(maxVal, val)));
+        const clockHmPx = clampNum(Math.min(stageW * 0.085, stageH * 0.16), 40, 100);
+        const clockSecPx = clampNum(Math.min(stageW * 0.03, stageH * 0.055), 18, 36);
+        const datePx = clampNum(Math.min(stageW * 0.022, stageH * 0.038), 14, 24);
+        const hudPadY = clampNum(stageH * 0.035, 12, 32);
+        const hudPadX = clampNum(stageW * 0.03, 14, 36);
+        const hudGap = clampNum(stageW * 0.025, 12, 28);
+        const weatherW = clampNum(stageW * 0.42, 240, 380);
+        const weatherPadY = clampNum(stageH * 0.024, 10, 20);
+        const weatherPadX = clampNum(stageW * 0.018, 12, 22);
+
         el.frameCanvas.style.setProperty('--stage-w', `${stageW}px`);
         el.frameCanvas.style.setProperty('--stage-h', `${stageH}px`);
-        el.frameCanvas.style.setProperty('--clock-hm-size', clampPx(Math.min(stageW * 0.085, stageH * 0.16), 40, 100));
-        el.frameCanvas.style.setProperty('--clock-sec-size', clampPx(Math.min(stageW * 0.03, stageH * 0.055), 18, 36));
-        el.frameCanvas.style.setProperty('--date-size', clampPx(Math.min(stageW * 0.022, stageH * 0.038), 14, 24));
-        el.frameCanvas.style.setProperty('--hud-pad-y', clampPx(stageH * 0.035, 12, 32));
-        el.frameCanvas.style.setProperty('--hud-pad-x', clampPx(stageW * 0.03, 14, 36));
-        el.frameCanvas.style.setProperty('--hud-gap', clampPx(stageW * 0.025, 12, 28));
-        el.frameCanvas.style.setProperty('--weather-w', clampPx(stageW * 0.42, 240, 380));
-        el.frameCanvas.style.setProperty('--weather-pad-y', clampPx(stageH * 0.024, 10, 20));
-        el.frameCanvas.style.setProperty('--weather-pad-x', clampPx(stageW * 0.018, 12, 22));
+        el.frameCanvas.style.setProperty('--clock-hm-size', `${clockHmPx}px`);
+        el.frameCanvas.style.setProperty('--clock-sec-size', `${clockSecPx}px`);
+        el.frameCanvas.style.setProperty('--date-size', `${datePx}px`);
+        el.frameCanvas.style.setProperty('--hud-pad-y', `${hudPadY}px`);
+        el.frameCanvas.style.setProperty('--hud-pad-x', `${hudPadX}px`);
+        el.frameCanvas.style.setProperty('--hud-gap', `${hudGap}px`);
+        el.frameCanvas.style.setProperty('--weather-w', `${weatherW}px`);
+        el.frameCanvas.style.setProperty('--weather-pad-y', `${weatherPadY}px`);
+        el.frameCanvas.style.setProperty('--weather-pad-x', `${weatherPadX}px`);
+
+        // Direct inline px fallbacks for older Android WebView / Samsung Internet
+        if (el.timeHM) el.timeHM.style.fontSize = `${clockHmPx}px`;
+        if (el.timeSec) el.timeSec.style.fontSize = `${clockSecPx}px`;
+        if (el.dateText) el.dateText.style.fontSize = `${datePx}px`;
+        const hudEl = document.getElementById('hudContainer');
+        if (hudEl) {
+          hudEl.style.padding = `24px ${hudPadX}px ${hudPadY}px ${hudPadX}px`;
+          hudEl.style.gap = `${hudGap}px`;
+        }
+        const weatherEl = document.getElementById('weatherCard');
+        if (weatherEl) {
+          weatherEl.style.width = `${weatherW}px`;
+          weatherEl.style.padding = `${weatherPadY}px ${weatherPadX}px`;
+        }
 
         el.frameCanvas.classList.toggle('compact-stage', stageH < 560 || stageW < 860);
         el.frameCanvas.classList.toggle('ultra-compact', stageH < 390);
