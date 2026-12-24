@@ -30,62 +30,45 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
+      position: fixed;
+      inset: 0;
       background-color: #05080f;
       color: #f8fafc;
       font-family: var(--font-main);
       user-select: none;
     }
 
-    /* Full-bleed stage by default; optional 16:10 Galaxy Tab A bezel preview */
+    /* Full-bleed viewport shell sized accurately in JS for Galaxy Tab A & mobile browsers */
     #appShell {
-      width: 100vw;
-      height: 100dvh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
       background: #05080f;
-      transition: padding 0.35s ease;
     }
 
     #appShell.tab-preview {
-      padding: 20px;
       background: radial-gradient(circle at 30% 20%, #151e31 0%, #060912 75%);
     }
 
     #frameCanvas {
-      position: relative;
+      position: fixed;
+      top: 50%;
+      left: 50%;
       width: 100%;
       height: 100%;
       overflow: hidden;
       background: #090d16;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.35s ease;
+      transform: translate(-50%, -50%);
       transform-origin: center center;
-    }
-
-    /* Forced landscape rotation when device is held in portrait */
-    #appShell.rotated-cw #frameCanvas {
-      width: 100dvh;
-      height: 100vw;
-      flex-shrink: 0;
-      transform: rotate(90deg);
-    }
-
-    #appShell.rotated-ccw #frameCanvas {
-      width: 100dvh;
-      height: 100vw;
-      flex-shrink: 0;
-      transform: rotate(-90deg);
+      transition: border-radius 0.3s ease;
     }
 
     #appShell.tab-preview #frameCanvas {
-      width: min(94vw, calc((100dvh - 48px) * 1.6));
-      height: min(calc(100dvh - 48px), calc(94vw / 1.6));
-      max-width: 1280px;
-      max-height: 800px;
-      border-radius: 26px;
-      border: 10px solid #141923;
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.12);
-      transform: none;
+      border-radius: 24px;
+      border: 8px solid #141923;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.12);
     }
 
     /* Dual-layer crossfade photo stage */
@@ -178,66 +161,63 @@
       text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
     }
 
-    /* Auto-hide top control bar */
+    /* Softly dim top control bar when idle so controls remain always visible & tappable */
     #topBar {
-      transition: opacity 0.35s ease, transform 0.35s ease;
+      transition: opacity 0.35s ease;
     }
 
     #topBar.hud-hidden {
-      opacity: 0;
-      transform: translateY(-12px);
-      pointer-events: none;
+      opacity: 0.42;
     }
 
-    /* Landscape-first fluid typography tuned for Galaxy Tab A (16:10) & horizontal phones */
+    /* Exact stage-relative sizing so DateTime & Weather ALWAYS fit inside Galaxy Tab A & phone viewports */
+    #frameCanvas {
+      --stage-w: 1280px;
+      --stage-h: 800px;
+    }
+
     .clock-hm {
-      font-size: clamp(2.8rem, 7.6vw, 6.8rem);
+      font-size: clamp(2.5rem, min(calc(var(--stage-w) * 0.085), calc(var(--stage-h) * 0.16)), 6.2rem);
       line-height: 0.94;
       letter-spacing: -0.04em;
     }
 
     .clock-sec {
-      font-size: clamp(1.2rem, 2.6vw, 2.35rem);
+      font-size: clamp(1.1rem, min(calc(var(--stage-w) * 0.03), calc(var(--stage-h) * 0.055)), 2.2rem);
       line-height: 1;
     }
 
-    /* Compact landscape phones (e.g. height <= 450px) */
-    @media (max-height: 460px) {
-      #hudContainer {
-        padding: 14px 20px 14px;
-        gap: 16px;
-      }
-      #weatherCard {
-        padding: 12px 14px;
-        max-width: 310px;
-      }
-      #hourlyStrip {
-        margin-top: 8px;
-        padding-top: 8px;
-      }
-      .clock-hm {
-        font-size: clamp(2.6rem, 11vh, 4.2rem);
-      }
-      .clock-sec {
-        font-size: clamp(1.1rem, 4.2vh, 1.65rem);
-      }
+    #dateText {
+      font-size: clamp(0.9rem, min(calc(var(--stage-w) * 0.022), calc(var(--stage-h) * 0.038)), 1.5rem);
     }
 
-    /* When rotated in portrait viewport, size clock relative to rotated width (dvh) */
-    #appShell.rotated-cw .clock-hm,
-    #appShell.rotated-ccw .clock-hm {
-      font-size: clamp(2.7rem, 11.5vw, 4.8rem);
+    #hudContainer {
+      padding: clamp(12px, calc(var(--stage-h) * 0.035), 32px) clamp(16px, calc(var(--stage-w) * 0.03), 36px);
+      gap: clamp(12px, calc(var(--stage-w) * 0.025), 28px);
     }
 
-    #appShell.rotated-cw .clock-sec,
-    #appShell.rotated-ccw .clock-sec {
-      font-size: clamp(1.15rem, 4vw, 1.8rem);
+    #weatherCard {
+      width: min(370px, calc(var(--stage-w) * 0.44));
+      max-width: 100%;
+      padding: clamp(10px, calc(var(--stage-h) * 0.024), 20px) clamp(12px, calc(var(--stage-w) * 0.018), 22px);
     }
 
-    #appShell.rotated-cw #weatherCard,
-    #appShell.rotated-ccw #weatherCard {
-      max-width: min(350px, 46dvh);
-      padding: 12px 14px;
+    #frameCanvas.compact-stage #hourlyStrip {
+      margin-top: 8px;
+      padding-top: 8px;
+    }
+
+    #frameCanvas.compact-stage #weatherTemp {
+      font-size: 1.75rem;
+    }
+
+    #frameCanvas.compact-stage #weatherMainIcon {
+      width: 2.6rem;
+      height: 2.6rem;
+    }
+
+    #frameCanvas.ultra-compact #hourlyStrip {
+      display: none;
     }
 
     /* Custom subtle scrollbar for modal */
@@ -1553,10 +1533,41 @@
       }
 
       function applyLandscapeOrientation() {
-        const isPortrait = window.innerHeight > window.innerWidth;
-        const shouldRotate = state.forceLandscape && !state.tabPreviewMode && isPortrait;
-        el.appShell.classList.toggle('rotated-cw', shouldRotate && state.landscapeDir === 'cw');
-        el.appShell.classList.toggle('rotated-ccw', shouldRotate && state.landscapeDir === 'ccw');
+        const vv = window.visualViewport;
+        const vw = Math.round((vv && vv.width) || window.innerWidth || document.documentElement.clientWidth || 1280);
+        const vh = Math.round((vv && vv.height) || window.innerHeight || document.documentElement.clientHeight || 800);
+
+        el.appShell.style.width = `${vw}px`;
+        el.appShell.style.height = `${vh}px`;
+
+        let stageW = vw;
+        let stageH = vh;
+        let transformStr = 'translate(-50%, -50%)';
+
+        if (state.tabPreviewMode) {
+          const pad = 32;
+          const availW = Math.max(320, vw - pad);
+          const availH = Math.max(200, vh - pad);
+          stageW = Math.min(1280, availW, Math.round(availH * 1.6));
+          stageH = Math.round(stageW / 1.6);
+        } else {
+          const isPortrait = vh > vw;
+          if (state.forceLandscape && isPortrait) {
+            stageW = vh;
+            stageH = vw;
+            const deg = state.landscapeDir === 'ccw' ? -90 : 90;
+            transformStr = `translate(-50%, -50%) rotate(${deg}deg)`;
+          }
+        }
+
+        el.frameCanvas.style.width = `${stageW}px`;
+        el.frameCanvas.style.height = `${stageH}px`;
+        el.frameCanvas.style.transform = transformStr;
+        el.frameCanvas.style.setProperty('--stage-w', `${stageW}px`);
+        el.frameCanvas.style.setProperty('--stage-h', `${stageH}px`);
+
+        el.frameCanvas.classList.toggle('compact-stage', stageH < 540 || stageW < 780);
+        el.frameCanvas.classList.toggle('ultra-compact', stageH < 360);
       }
 
       async function toggleFullscreen() {
@@ -1864,7 +1875,13 @@
         });
 
         window.addEventListener('resize', applyLandscapeOrientation);
-        window.addEventListener('orientationchange', applyLandscapeOrientation);
+        window.addEventListener('orientationchange', () => {
+          applyLandscapeOrientation();
+          setTimeout(applyLandscapeOrientation, 200);
+        });
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener('resize', applyLandscapeOrientation);
+        }
 
         // Keyboard shortcuts for convenience
         window.addEventListener('keydown', (e) => {
