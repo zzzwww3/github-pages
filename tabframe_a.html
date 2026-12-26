@@ -601,6 +601,75 @@
     #settingsModal #locationSearchForm input {
       flex: 1 1 auto;
     }
+    #settingsModal .file-overlay-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    #settingsModal .file-overlay-input {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.001;
+      cursor: pointer;
+      font-size: 0;
+      z-index: 2;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+    #settingsModal textarea {
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      border-radius: 10px;
+      background: rgba(2, 6, 23, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 9px 12px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #ffffff;
+      outline: none;
+      resize: vertical;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    #settingsModal #btnAddPhotoUrls {
+      background: rgba(139, 92, 246, 0.25);
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #ede9fe;
+    }
+    #settingsModal #btnClearUrlInput {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    #settingsModal #localPhotoStatus,
+    #settingsModal #urlPhotoStatus {
+      margin-top: 8px;
+      border-radius: 10px;
+      background: rgba(2, 6, 23, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 8px 11px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #cbd5e1;
+      word-break: break-word;
+    }
     #settingsModal #googleStatusBox,
     #settingsModal details {
       margin-top: 10px;
@@ -893,6 +962,9 @@
                     <span>선택 창 다시 열기</span>
                   </button>
                 </div>
+                <p class="text-[11px] text-amber-200/85 bg-amber-500/10 border border-amber-400/25 rounded-lg px-2.5 py-1.5 leading-relaxed">
+                  안내: WallPanel 앱 내 웹뷰에서는 Google 로그인 팝업이 차단될 수 있습니다. 구글 포토 연동은 Chrome 브라우저에서 진행해 주세요.
+                </p>
                 <!-- Live Google Photos status -->
                 <div id="googleStatusBox" class="hidden rounded-xl bg-slate-950/70 border border-white/10 p-3 text-xs text-slate-300 flex items-center justify-between gap-2">
                   <span id="googleStatusText">연결 준비 중...</span>
@@ -916,19 +988,49 @@
                   </div>
                 </details>
               </div>
-              <!-- Local Device Photos Upload -->
-              <div class="rounded-2xl bg-slate-800/60 border border-white/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <!-- Local Device Photos Upload (WallPanel / Android WebView compatible) -->
+              <div class="rounded-2xl bg-slate-800/60 border border-white/10 p-4 space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                  <div>
+                    <h3 class="font-semibold text-sm text-white flex items-center gap-2">
+                      <i data-lucide="folder-plus" class="w-4 h-4 text-emerald-300"></i>
+                      <span>기기 갤러리 사진 바로 추가</span>
+                    </h3>
+                    <p class="text-xs text-slate-400 mt-0.5">선택한 사진은 최대 1440px JPEG로 자동 압축되어 브라우저 저장소(IndexedDB)에 영구 보관됩니다.</p>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <div class="file-overlay-btn px-4 py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/35 hover:bg-emerald-500/30 text-emerald-200 font-medium text-xs sm:text-sm text-center transition">
+                      <span>사진 파일 선택 (여러 장)</span>
+                      <input id="localPhotoInput" type="file" accept="image/*" multiple class="file-overlay-input" aria-label="사진 파일 여러 장 선택" />
+                    </div>
+                    <div class="file-overlay-btn px-3 py-2.5 rounded-xl bg-white/10 border border-white/20 hover:bg-white/20 text-slate-200 font-medium text-xs text-center transition">
+                      <span>단일 파일 (호환 모드)</span>
+                      <input id="localPhotoFallbackInput" type="file" class="file-overlay-input" aria-label="단일 파일 호환 모드 선택" />
+                    </div>
+                  </div>
+                </div>
+                <p class="text-[11px] text-slate-400 leading-relaxed">
+                  WallPanel 구버전에서 <strong>여러 장</strong> 버튼이 반응하지 않으면 <strong>단일 파일 (호환 모드)</strong> 버튼을 눌러 보세요.
+                </p>
+                <div id="localPhotoStatus" class="hidden"></div>
+              </div>
+              <!-- Direct Image URL / Local Path Import (WallPanel fallback when OS file chooser is blocked) -->
+              <div class="rounded-2xl bg-slate-800/60 border border-white/10 p-4 space-y-2.5">
                 <div>
                   <h3 class="font-semibold text-sm text-white flex items-center gap-2">
-                    <i data-lucide="folder-plus" class="w-4 h-4 text-emerald-300"></i>
-                    <span>기기 갤러리 사진 바로 추가</span>
+                    <i data-lucide="link-2" class="w-4 h-4 text-violet-300"></i>
+                    <span>이미지 URL · 로컬 경로 직접 추가</span>
                   </h3>
-                  <p class="text-xs text-slate-400 mt-0.5">구글 포토 설정 전에도 태블릿/핸드폰 저장 사진을 여러 장 선택해 바로 액자로 쓸 수 있습니다.</p>
+                  <p class="text-xs text-slate-400 mt-0.5">
+                    WallPanel이 파일 선택창을 차단할 때 사용하세요. 한 줄에 하나씩 <code>https://...</code>, <code>file:///storage/emulated/0/...</code>, 또는 <code>./photos/01.jpg</code> 경로를 입력하세요.
+                  </p>
                 </div>
-                <label class="cursor-pointer px-4 py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/35 hover:bg-emerald-500/30 text-emerald-200 font-medium text-xs sm:text-sm text-center shrink-0 transition">
-                  사진 파일 선택
-                  <input id="localPhotoInput" type="file" accept="image/*" multiple class="hidden" />
-                </label>
+                <textarea id="photoUrlInput" rows="3" placeholder="예:&#10;https://example.com/photo1.jpg&#10;./photos/family01.jpg&#10;file:///storage/emulated/0/Pictures/TabFrame/01.jpg"></textarea>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button id="btnAddPhotoUrls" type="button">경로/URL 추가</button>
+                  <button id="btnClearUrlInput" type="button">입력 지우기</button>
+                </div>
+                <div id="urlPhotoStatus" class="hidden"></div>
               </div>
               <!-- Current Slideshow Photo List -->
               <div class="space-y-2.5">
@@ -1228,6 +1330,12 @@
         currentOriginText: document.getElementById('currentOriginText'),
         btnCopyOrigin: document.getElementById('btnCopyOrigin'),
         localPhotoInput: document.getElementById('localPhotoInput'),
+        localPhotoFallbackInput: document.getElementById('localPhotoFallbackInput'),
+        localPhotoStatus: document.getElementById('localPhotoStatus'),
+        photoUrlInput: document.getElementById('photoUrlInput'),
+        btnAddPhotoUrls: document.getElementById('btnAddPhotoUrls'),
+        btnClearUrlInput: document.getElementById('btnClearUrlInput'),
+        urlPhotoStatus: document.getElementById('urlPhotoStatus'),
         photoListCount: document.getElementById('photoListCount'),
         photoThumbGrid: document.getElementById('photoThumbGrid'),
         btnRestoreSamples: document.getElementById('btnRestoreSamples'),
@@ -1313,6 +1421,7 @@
       function getSourceMeta(source) {
         if (source === 'google') return { label: '구글 포토', dotClass: 'bg-sky-400' };
         if (source === 'local') return { label: '기기 사진', dotClass: 'bg-emerald-400' };
+        if (source === 'url') return { label: 'URL/경로', dotClass: 'bg-violet-400' };
         return { label: '기본 갤러리', dotClass: 'bg-amber-300' };
       }
       function applyImageClasses(imgEl, animate) {
@@ -1407,6 +1516,7 @@
               if (state.currentIndex >= state.photos.length) {
                 state.currentIndex = 0;
               }
+              persistSavedPhotos(state.photos);
               showPhoto(state.currentIndex, true);
               resetSlideTimer();
               renderPhotoThumbGrid();
@@ -2160,28 +2270,28 @@
         el.btnCopyOrigin.addEventListener('click', () => {
           copyTextSafe(el.currentOriginText.textContent || window.location.origin);
         });
-        // Local photo upload
-        el.localPhotoInput.addEventListener('change', (e) => {
-          const files = Array.from(e.target.files || []).filter((f) => f.type.startsWith('image/'));
-          if (!files.length) return;
-          const added = files.map((file, i) => ({
-            id: `local-${Date.now()}-${i}`,
-            src: URL.createObjectURL(file),
-            title: file.name.replace(/\.[^.]+$/, ''),
-            source: 'local'
-          }));
-          const onlySamples = state.photos.every((p) => p.source === 'sample');
-          state.photos = onlySamples ? added : [...added, ...state.photos];
-          state.currentIndex = 0;
-          showPhoto(0, false);
-          resetSlideTimer();
-          renderPhotoThumbGrid();
-          showToast(`기기 사진 ${added.length}장을 추가했습니다.`);
-          e.target.value = '';
-        });
-        el.btnRestoreSamples.addEventListener('click', () => {
+        // Local photo upload (primary + unrestricted fallback)
+        if (el.localPhotoInput) {
+          el.localPhotoInput.addEventListener('change', (e) => handleLocalFileSelection(e, '여러 장'));
+        }
+        if (el.localPhotoFallbackInput) {
+          el.localPhotoFallbackInput.addEventListener('change', (e) => handleLocalFileSelection(e, '단일 파일 호환'));
+        }
+        // Direct URL / local path batch import
+        if (el.btnAddPhotoUrls) {
+          el.btnAddPhotoUrls.addEventListener('click', handleAddPhotoUrls);
+        }
+        if (el.btnClearUrlInput && el.photoUrlInput) {
+          el.btnClearUrlInput.addEventListener('click', () => {
+            el.photoUrlInput.value = '';
+            setBoxStatus(el.urlPhotoStatus, '', 'info', true);
+          });
+        }
+        el.btnRestoreSamples.addEventListener('click', async () => {
           state.photos = SAMPLE_PHOTOS.slice();
           state.currentIndex = 0;
+          await clearSavedPhotosStorage();
+          setBoxStatus(el.localPhotoStatus, '기본 샘플 사진 4장으로 복원했고 저장된 사용자 사진을 초기화했습니다.', 'info', false);
           showPhoto(0, false);
           resetSlideTimer();
           renderPhotoThumbGrid();
@@ -2275,6 +2385,280 @@
           }
         });
       }
+      /* =========================
+         1.5 WALLPANEL PHOTO STORAGE & IMPORT
+         ========================= */
+      const PHOTO_DB_NAME = 'TabFramePhotosDB';
+      const PHOTO_DB_STORE = 'photos';
+      const PHOTO_DB_KEY = 'saved_list';
+      const PHOTO_LS_KEY = 'tabframe_saved_photos_v1';
+      let lastStorageMode = 'memory';
+      function setBoxStatus(boxEl, msg, level, hidden) {
+        if (!boxEl) return;
+        if (hidden || !msg) {
+          boxEl.classList.add('hidden');
+          boxEl.textContent = '';
+          return;
+        }
+        boxEl.classList.remove('hidden');
+        boxEl.textContent = msg;
+        if (level === 'error') {
+          boxEl.style.borderColor = 'rgba(248, 113, 113, 0.55)';
+          boxEl.style.color = '#fecaca';
+          boxEl.style.background = 'rgba(69, 10, 10, 0.55)';
+        } else if (level === 'success') {
+          boxEl.style.borderColor = 'rgba(52, 211, 153, 0.45)';
+          boxEl.style.color = '#a7f3d0';
+          boxEl.style.background = 'rgba(6, 78, 59, 0.45)';
+        } else {
+          boxEl.style.borderColor = 'rgba(56, 189, 248, 0.35)';
+          boxEl.style.color = '#cbd5e1';
+          boxEl.style.background = 'rgba(2, 6, 23, 0.62)';
+        }
+      }
+      function openPhotoDb() {
+        return new Promise((resolve, reject) => {
+          if (typeof indexedDB === 'undefined') {
+            reject(new Error('IndexedDB 미지원'));
+            return;
+          }
+          let req;
+          try {
+            req = indexedDB.open(PHOTO_DB_NAME, 1);
+          } catch (err) {
+            reject(err);
+            return;
+          }
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(PHOTO_DB_STORE)) {
+              db.createObjectStore(PHOTO_DB_STORE);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error || new Error('IndexedDB 열기 실패'));
+          req.onblocked = () => reject(new Error('IndexedDB 차단됨'));
+        });
+      }
+      async function persistSavedPhotos(allPhotos) {
+        const userPhotos = (allPhotos || []).filter((p) => p && p.source !== 'sample' && p.src);
+        if (!userPhotos.length) {
+          await clearSavedPhotosStorage();
+          return { mode: 'cleared', count: 0 };
+        }
+        // Try IndexedDB first
+        try {
+          const db = await openPhotoDb();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(PHOTO_DB_STORE, 'readwrite');
+            tx.objectStore(PHOTO_DB_STORE).put(userPhotos, PHOTO_DB_KEY);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error || new Error('IndexedDB 저장 실패'));
+            tx.onabort = () => reject(tx.error || new Error('IndexedDB 저장 중단'));
+          });
+          db.close();
+          lastStorageMode = 'IndexedDB';
+          return { mode: 'IndexedDB', count: userPhotos.length };
+        } catch (idbErr) {
+          // Fallback to localStorage
+          try {
+            localStorage.setItem(PHOTO_LS_KEY, JSON.stringify(userPhotos));
+            lastStorageMode = 'localStorage';
+            return { mode: 'localStorage', count: userPhotos.length, warn: idbErr.message };
+          } catch (lsErr) {
+            lastStorageMode = 'memory';
+            return { mode: 'memory', count: userPhotos.length, error: `IndexedDB(${idbErr.message}) / localStorage(${lsErr.message})` };
+          }
+        }
+      }
+      async function loadSavedPhotos() {
+        try {
+          const db = await openPhotoDb();
+          const list = await new Promise((resolve, reject) => {
+            const tx = db.transaction(PHOTO_DB_STORE, 'readonly');
+            const req = tx.objectStore(PHOTO_DB_STORE).get(PHOTO_DB_KEY);
+            req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+            req.onerror = () => reject(req.error || new Error('IndexedDB 읽기 실패'));
+          });
+          db.close();
+          if (list.length) {
+            lastStorageMode = 'IndexedDB';
+            return list;
+          }
+        } catch (e) {}
+        try {
+          const raw = localStorage.getItem(PHOTO_LS_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length) {
+              lastStorageMode = 'localStorage';
+              return parsed;
+            }
+          }
+        } catch (e) {}
+        return [];
+      }
+      async function clearSavedPhotosStorage() {
+        try {
+          const db = await openPhotoDb();
+          await new Promise((resolve) => {
+            const tx = db.transaction(PHOTO_DB_STORE, 'readwrite');
+            tx.objectStore(PHOTO_DB_STORE).delete(PHOTO_DB_KEY);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          });
+          db.close();
+        } catch (e) {}
+        try {
+          localStorage.removeItem(PHOTO_LS_KEY);
+        } catch (e) {}
+      }
+      function isLikelyImageFile(file) {
+        if (!file) return false;
+        const t = String(file.type || '').toLowerCase();
+        if (t.startsWith('image/')) return true;
+        if (!t || t === 'application/octet-stream') {
+          return /\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i.test(String(file.name || ''));
+        }
+        return false;
+      }
+      function readFileAsDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ''));
+          reader.onerror = () => reject(new Error('파일 읽기 실패'));
+          reader.readAsDataURL(file);
+        });
+      }
+      async function compressImageFile(file, maxDim = 1440, quality = 0.82) {
+        const rawDataUrl = await readFileAsDataUrl(file);
+        if (!rawDataUrl) throw new Error('빈 파일 데이터');
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const natW = img.naturalWidth || img.width;
+              const natH = img.naturalHeight || img.height;
+              if (!natW || !natH) throw new Error('이미지 크기 확인 불가');
+              const scale = Math.min(1, maxDim / Math.max(natW, natH));
+              const outW = Math.max(1, Math.round(natW * scale));
+              const outH = Math.max(1, Math.round(natH * scale));
+              const canvas = document.createElement('canvas');
+              canvas.width = outW;
+              canvas.height = outH;
+              const ctx = canvas.getContext('2d');
+              if (!ctx) throw new Error('Canvas 미지원');
+              ctx.drawImage(img, 0, 0, outW, outH);
+              const compressed = canvas.toDataURL('image/jpeg', quality);
+              resolve(compressed);
+            } catch (err) {
+              if (rawDataUrl.length < 1800000) {
+                resolve(rawDataUrl);
+              } else {
+                reject(new Error(`압축 실패: ${err.message}`));
+              }
+            }
+          };
+          img.onerror = () => {
+            if (rawDataUrl.length < 1800000) {
+              resolve(rawDataUrl);
+            } else {
+              reject(new Error('이미지 디코딩 실패 (지원되지 않는 형식 또는 메모리 부족)'));
+            }
+          };
+          img.src = rawDataUrl;
+        });
+      }
+      async function handleLocalFileSelection(e, modeLabel) {
+        const input = e && e.target;
+        try {
+          const rawFiles = input && input.files ? Array.from(input.files) : [];
+          if (!rawFiles.length) {
+            setBoxStatus(el.localPhotoStatus, `[${modeLabel}] 선택된 파일이 없습니다. (취소되었거나 웹뷰가 파일을 반환하지 않음)`, 'error', false);
+            return;
+          }
+          setBoxStatus(el.localPhotoStatus, `[${modeLabel}] ${rawFiles.length}개 파일 처리 및 압축 중...`, 'info', false);
+          const added = [];
+          const skipped = [];
+          const failed = [];
+          for (let i = 0; i < rawFiles.length; i++) {
+            const file = rawFiles[i];
+            if (!isLikelyImageFile(file)) {
+              skipped.push(file.name || `파일 ${i + 1}`);
+              continue;
+            }
+            try {
+              const dataUrl = await compressImageFile(file, 1440, 0.82);
+              added.push({
+                id: `local-${Date.now()}-${i}-${Math.random().toString(36).slice(2, 6)}`,
+                src: dataUrl,
+                title: (file.name || `기기 사진 ${i + 1}`).replace(/\.[^.]+$/, ''),
+                source: 'local'
+              });
+            } catch (err) {
+              failed.push(`${file.name || `파일 ${i + 1}`}(${err.message})`);
+            }
+          }
+          if (!added.length) {
+            const reasons = [];
+            if (skipped.length) reasons.push(`이미지 아님 제외: ${skipped.join(', ')}`);
+            if (failed.length) reasons.push(`실패: ${failed.join(', ')}`);
+            setBoxStatus(el.localPhotoStatus, `추가된 사진이 없습니다. ${reasons.join(' / ')}`, 'error', false);
+            return;
+          }
+          const onlySamples = state.photos.every((p) => p.source === 'sample');
+          state.photos = onlySamples ? added : [...added, ...state.photos];
+          state.currentIndex = 0;
+          const saved = await persistSavedPhotos(state.photos);
+          showPhoto(0, false);
+          resetSlideTimer();
+          renderPhotoThumbGrid();
+          let msg = `사진 ${added.length}장 추가 완료 (저장소: ${saved.mode})`;
+          if (saved.error) msg += ` · 영구 저장 실패(현재 세션만 유지): ${saved.error}`;
+          if (skipped.length) msg += ` · 제외 ${skipped.length}개`;
+          if (failed.length) msg += ` · 실패 ${failed.length}개: ${failed.join(', ')}`;
+          setBoxStatus(el.localPhotoStatus, msg, saved.error || failed.length ? 'error' : 'success', false);
+          showToast(`기기 사진 ${added.length}장을 추가했습니다.`);
+        } catch (err) {
+          setBoxStatus(el.localPhotoStatus, `사진 추가 중 오류: ${err && err.message ? err.message : String(err)}`, 'error', false);
+        } finally {
+          if (input) {
+            try { input.value = ''; } catch (e2) {}
+          }
+        }
+      }
+      async function handleAddPhotoUrls() {
+        const raw = el.photoUrlInput ? el.photoUrlInput.value : '';
+        const lines = raw
+          .split(/\r?\n/)
+          .map((l) => l.trim())
+          .filter((l) => l.length > 0);
+        if (!lines.length) {
+          setBoxStatus(el.urlPhotoStatus, '추가할 이미지 URL 또는 로컬 경로를 한 줄에 하나씩 입력해 주세요.', 'error', false);
+          return;
+        }
+        const added = lines.map((line, i) => {
+          const cleanName = line.split(/[\\/]/).pop().split('?')[0] || `경로 사진 ${i + 1}`;
+          return {
+            id: `url-${Date.now()}-${i}-${Math.random().toString(36).slice(2, 6)}`,
+            src: line,
+            title: cleanName.replace(/\.[^.]+$/, '') || `경로 사진 ${i + 1}`,
+            source: 'url'
+          };
+        });
+        const onlySamples = state.photos.every((p) => p.source === 'sample');
+        state.photos = onlySamples ? added : [...added, ...state.photos];
+        state.currentIndex = 0;
+        const saved = await persistSavedPhotos(state.photos);
+        showPhoto(0, false);
+        resetSlideTimer();
+        renderPhotoThumbGrid();
+        const msg = saved.error
+          ? `${added.length}개 경로 추가됨 (영구 저장 실패, 현재 세션만 유지: ${saved.error})`
+          : `${added.length}개 URL/경로 추가 및 저장 완료 (저장소: ${saved.mode})`;
+        setBoxStatus(el.urlPhotoStatus, msg, saved.error ? 'error' : 'success', false);
+        showToast(`URL/경로 사진 ${added.length}장을 추가했습니다.`);
+      }
       function init() {
         el.googleClientIdInput.value = state.googleClientId;
         el.currentOriginText.textContent =
@@ -2290,6 +2674,16 @@
         startWeatherAutoRefresh();
         revealTopBar();
         refreshIcons();
+        loadSavedPhotos().then((saved) => {
+          if (saved && saved.length) {
+            state.photos = saved;
+            state.currentIndex = 0;
+            showPhoto(0, true);
+            resetSlideTimer();
+            renderPhotoThumbGrid();
+            setBoxStatus(el.localPhotoStatus, `저장된 사진 ${saved.length}장을 불러왔습니다. (저장소: ${lastStorageMode})`, 'success', false);
+          }
+        }).catch(() => {});
       }
       window.addEventListener('DOMContentLoaded', init);
     })();
