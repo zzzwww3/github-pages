@@ -18,12 +18,10 @@
     :root {
       --font-main: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
     }
-
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
-
     html, body {
       margin: 0;
       padding: 0;
@@ -44,11 +42,9 @@
       user-select: none;
       -webkit-user-select: none;
     }
-
     button, [role="button"] {
       touch-action: manipulation;
     }
-
     /* Full-bleed viewport shell sized accurately in JS for Galaxy Tab A & mobile browsers */
     #appShell {
       position: fixed;
@@ -62,11 +58,9 @@
       overflow: hidden;
       background: #05080f;
     }
-
     #appShell.tab-preview {
       background: radial-gradient(circle at 30% 20%, #151e31 0%, #060912 75%);
     }
-
     #frameCanvas {
       position: absolute;
       top: 50%;
@@ -79,13 +73,11 @@
       transform-origin: center center;
       transition: border-radius 0.3s ease;
     }
-
     #appShell.tab-preview #frameCanvas {
       border-radius: 24px;
       border: 8px solid #141923;
       box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.12);
     }
-
     /* Dual-layer crossfade photo stage */
     .slide-layer {
       position: absolute;
@@ -101,17 +93,14 @@
       will-change: opacity, transform;
       background-color: #070b14;
     }
-
     .slide-layer.active {
       opacity: 1;
       z-index: 2;
     }
-
     .slide-layer.prev {
       opacity: 0;
       z-index: 1;
     }
-
     .slide-img {
       width: 100%;
       height: 100%;
@@ -120,20 +109,16 @@
       transform: scale(1);
       transition: transform 0.4s ease;
     }
-
     .slide-img.fit-contain {
       object-fit: contain;
     }
-
     .slide-layer.active .slide-img.ken-burns {
       animation: kenBurnsAnim 18s ease-in-out forwards;
     }
-
     @keyframes kenBurnsAnim {
       0% { transform: scale(1.0) translate3d(0, 0, 0); }
       100% { transform: scale(1.08) translate3d(-1.2%, -0.8%, 0); }
     }
-
     /* Ambient scrim for guaranteed readability over any photo */
     .ambient-scrim {
       position: absolute;
@@ -146,9 +131,8 @@
       pointer-events: none;
       background:
         linear-gradient(to bottom, rgba(5, 8, 16, 0.52) 0%, rgba(5, 8, 16, 0) 24%),
-        linear-gradient(to top, rgba(5, 8, 16, 0.86) 0%, rgba(5, 8, 16, 0.46) 36%, rgba(5, 8, 16, 0.04) 68%);
+        linear-gradient(to top, rgba(5, 8, 16, 0.90) 0%, rgba(5, 8, 16, 0.56) 46%, rgba(5, 8, 16, 0.04) 76%);
     }
-
     /* Night dimming overlay */
     #dimOverlay {
       position: absolute;
@@ -163,7 +147,6 @@
       pointer-events: none;
       transition: opacity 0.25s ease;
     }
-
     /* Glassmorphism panels */
     .glass-hud {
       background: rgba(11, 17, 30, 0.48);
@@ -172,27 +155,22 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
     }
-
     .glass-pill {
       background: rgba(12, 18, 32, 0.58);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.14);
     }
-
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
-
     .clock-shadow {
       text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
     }
-
     /* Softly dim top control bar when idle so controls remain always visible & tappable */
     .hidden {
       display: none !important;
     }
-
     #topBar {
       position: absolute;
       top: 0;
@@ -208,11 +186,9 @@
       visibility: visible;
       transition: opacity 0.35s ease;
     }
-
     #topBar.hud-hidden {
       opacity: 0.42;
     }
-
     #topBar button {
       display: inline-flex;
       align-items: center;
@@ -222,28 +198,34 @@
       color: #f8fafc;
       cursor: pointer;
     }
-
     #topBar svg,
     #weatherCard svg,
     #clockBlock svg {
       display: block;
     }
-
     /* Exact stage-relative pixel sizing computed in JS (safe for older Galaxy Tab A WebView/Samsung Internet) */
     #frameCanvas {
       --stage-w: 1280px;
       --stage-h: 800px;
-      --clock-hm-size: 96px;
-      --clock-sec-size: 32px;
-      --date-size: 22px;
-      --hud-pad-x: 32px;
-      --hud-pad-y: 26px;
-      --hud-gap: 24px;
-      --weather-w: 360px;
-      --weather-pad-x: 20px;
-      --weather-pad-y: 18px;
+      --clock-hm-size: 136px;
+      --clock-sec-size: 44px;
+      --date-size: 30px;
+      --ampm-size: 28px;
+      --hud-pad-x: 36px;
+      --hud-pad-y: 28px;
+      --hud-gap: 26px;
+      --weather-w: 520px;
+      --weather-pad-x: 26px;
+      --weather-pad-y: 22px;
+      --weather-temp-size: 52px;
+      --weather-icon-size: 62px;
+      --weather-loc-size: 19px;
+      --weather-desc-size: 15px;
+      --weather-metric-size: 14px;
+      --hourly-text-size: 13px;
+      --hourly-icon-size: 20px;
+      --hourly-pad-y: 9px;
     }
-
     .clock-hm {
       font-size: 96px;
       font-size: var(--clock-hm-size);
@@ -251,21 +233,23 @@
       letter-spacing: -0.04em;
       color: #ffffff;
     }
-
     .clock-sec {
       font-size: 32px;
       font-size: var(--clock-sec-size);
       line-height: 1;
       color: #bae6fd;
     }
-
     #dateText {
       font-size: 22px;
       font-size: var(--date-size);
       line-height: 1.25;
       color: #f8fafc;
     }
-
+    #ampmBadge {
+      font-size: 28px;
+      font-size: var(--ampm-size);
+      line-height: 1;
+    }
     #hudContainer {
       position: absolute;
       left: 0;
@@ -273,51 +257,92 @@
       bottom: 0;
       z-index: 20;
       display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 24px;
-      padding: 24px 32px 26px;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-end;
+      gap: 26px;
+      gap: var(--hud-gap);
+      padding: 24px 36px 28px;
       pointer-events: none;
       opacity: 1;
       visibility: visible;
     }
-
     #clockBlock {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      flex: 1 1 auto;
+      gap: 8px;
+      flex: 0 0 auto;
+      width: 100%;
       min-width: 0;
       color: #f8fafc;
       pointer-events: auto;
       opacity: 1;
       visibility: visible;
     }
-
     #weatherCard {
       position: relative;
       flex: 0 0 auto;
-      width: 360px;
+      width: 520px;
       width: var(--weather-w);
-      max-width: 48%;
-      padding: 18px 20px;
-      border-radius: 22px;
+      max-width: 96%;
+      padding: 22px 26px;
+      border-radius: 24px;
       color: #ffffff;
       pointer-events: auto;
       opacity: 1;
       visibility: visible;
     }
-
+    #weatherLocationName {
+      font-size: 19px;
+      font-size: var(--weather-loc-size);
+      line-height: 1.25;
+    }
+    #weatherMainIcon {
+      width: 62px;
+      width: var(--weather-icon-size);
+      height: 62px;
+      height: var(--weather-icon-size);
+    }
+    #weatherMainIcon svg {
+      width: calc(var(--weather-icon-size, 62px) * 0.6);
+      height: calc(var(--weather-icon-size, 62px) * 0.6);
+    }
+    #weatherTemp {
+      font-size: 52px;
+      font-size: var(--weather-temp-size);
+      line-height: 1.02;
+    }
+    #weatherDesc {
+      font-size: 15px;
+      font-size: var(--weather-desc-size);
+      line-height: 1.3;
+    }
+    #weatherContent .grid > div {
+      font-size: 14px;
+      font-size: var(--weather-metric-size);
+      line-height: 1.35;
+    }
     #hourlyStrip {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 4px;
-      margin-top: 12px;
-      padding-top: 10px;
+      gap: 6px;
+      margin-top: 14px;
+      padding-top: 12px;
       border-top: 1px solid rgba(255, 255, 255, 0.14);
       text-align: center;
     }
-
+    #hourlyStrip > div {
+      padding-top: var(--hourly-pad-y, 9px);
+      padding-bottom: var(--hourly-pad-y, 9px);
+    }
+    #hourlyStrip > div span {
+      font-size: var(--hourly-text-size, 13px);
+      line-height: 1.25;
+    }
+    #hourlyStrip svg {
+      width: var(--hourly-icon-size, 20px);
+      height: var(--hourly-icon-size, 20px);
+    }
     #settingsModal {
       position: absolute;
       top: 0;
@@ -333,7 +358,6 @@
       background: rgba(2, 6, 23, 0.82);
       box-sizing: border-box;
     }
-
     #settingsModal > div {
       width: 100%;
       max-width: 680px;
@@ -348,7 +372,6 @@
       color: #f1f5f9;
       box-sizing: border-box;
     }
-
     /* Modal Header */
     #settingsModal > div > div:nth-child(1) {
       display: flex;
@@ -358,20 +381,17 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       flex-shrink: 0;
     }
-
     #settingsModal > div > div:nth-child(1) h2 {
       margin: 0;
       font-size: 16px;
       font-weight: 600;
       color: #ffffff;
     }
-
     #settingsModal > div > div:nth-child(1) p {
       margin: 2px 0 0;
       font-size: 12px;
       color: #94a3b8;
     }
-
     #btnCloseSettings {
       width: 34px;
       height: 34px;
@@ -385,7 +405,6 @@
       cursor: pointer;
       flex-shrink: 0;
     }
-
     /* Modal Tabs */
     #settingsModal > div > div:nth-child(2) {
       display: grid;
@@ -396,7 +415,6 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       flex-shrink: 0;
     }
-
     #settingsModal .tab-btn {
       display: flex;
       align-items: center;
@@ -412,13 +430,11 @@
       cursor: pointer;
       white-space: nowrap;
     }
-
     #settingsModal .tab-btn.text-sky-200 {
       background: rgba(14, 165, 233, 0.22);
       border-color: rgba(56, 189, 248, 0.4);
       color: #bae6fd;
     }
-
     /* Modal Body */
     #settingsModal .modal-scroll {
       flex: 1 1 auto;
@@ -427,37 +443,31 @@
       -webkit-overflow-scrolling: touch;
       padding: 16px 18px;
     }
-
     #settingsModal .tab-panel > * + * {
       margin-top: 14px;
     }
-
     #settingsModal .rounded-2xl {
       border-radius: 14px;
       background: rgba(30, 41, 59, 0.72);
       border: 1px solid rgba(255, 255, 255, 0.12);
       padding: 14px;
     }
-
     #settingsModal h3 {
       margin: 0;
       font-size: 13px;
       font-weight: 600;
       color: #f8fafc;
     }
-
     #settingsModal p {
       margin: 4px 0 0;
       font-size: 12px;
       color: #94a3b8;
       line-height: 1.45;
     }
-
     #settingsModal label {
       font-size: 12px;
       color: #cbd5e1;
     }
-
     #settingsModal input[type="text"] {
       width: 100%;
       min-width: 0;
@@ -470,18 +480,15 @@
       color: #ffffff;
       outline: none;
     }
-
     #settingsModal input[type="range"] {
       width: 100%;
       cursor: pointer;
     }
-
     #settingsModal button {
       cursor: pointer;
       color: #f8fafc;
       font-family: inherit;
     }
-
     #settingsModal button[role="switch"] {
       position: relative;
       display: inline-flex;
@@ -495,11 +502,9 @@
       background: #334155;
       transition: background 0.2s ease;
     }
-
     #settingsModal button[role="switch"][aria-checked="true"] {
       background: #0ea5e9;
     }
-
     #settingsModal .toggle-knob {
       display: inline-block;
       width: 20px;
@@ -509,11 +514,9 @@
       transform: translateX(4px);
       transition: transform 0.2s ease;
     }
-
     #settingsModal button[role="switch"][aria-checked="true"] .toggle-knob {
       transform: translateX(24px);
     }
-
     #settingsModal #btnConnectGooglePhotos,
     #settingsModal #btnSearchLocation {
       background: #0ea5e9;
@@ -524,7 +527,6 @@
       font-weight: 600;
       font-size: 13px;
     }
-
     #settingsModal #btnSaveClientId,
     #settingsModal #btnUseCurrentGps,
     #settingsModal #btnCopyOrigin,
@@ -536,21 +538,18 @@
       font-size: 12px;
       color: #f8fafc;
     }
-
     #settingsModal #intervalOptions {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 8px;
       margin-top: 8px;
     }
-
     #settingsModal #landscapeDirOptions {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
       margin-top: 10px;
     }
-
     #settingsModal .interval-btn,
     #settingsModal .dir-btn {
       padding: 8px 10px;
@@ -561,21 +560,18 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
       color: #cbd5e1;
     }
-
     #settingsModal .interval-btn.text-sky-100,
     #settingsModal .dir-btn.text-sky-100 {
       background: rgba(14, 165, 233, 0.28);
       border-color: rgba(56, 189, 248, 0.55);
       color: #e0f2fe;
     }
-
     #settingsModal #photoThumbGrid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 8px;
       margin-top: 8px;
     }
-
     #settingsModal #photoThumbGrid img {
       width: 100%;
       height: 76px;
@@ -583,14 +579,12 @@
       border-radius: 8px;
       display: block;
     }
-
     #settingsModal #presetRegionGrid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
       margin-top: 8px;
     }
-
     #settingsModal #presetRegionGrid button {
       padding: 9px 10px;
       border-radius: 10px;
@@ -599,17 +593,14 @@
       font-size: 12px;
       text-align: left;
     }
-
     #settingsModal #locationSearchForm {
       display: flex;
       gap: 8px;
       margin-top: 10px;
     }
-
     #settingsModal #locationSearchForm input {
       flex: 1 1 auto;
     }
-
     #settingsModal #googleStatusBox,
     #settingsModal details {
       margin-top: 10px;
@@ -620,7 +611,6 @@
       font-size: 12px;
       color: #cbd5e1;
     }
-
     #settingsModal svg {
       width: 16px;
       height: 16px;
@@ -628,28 +618,22 @@
       vertical-align: middle;
       flex-shrink: 0;
     }
-
     #frameCanvas.compact-stage #settingsModal {
       padding: 8px;
     }
-
     #frameCanvas.compact-stage #settingsModal > div {
       max-height: 96%;
       border-radius: 14px;
     }
-
     #frameCanvas.compact-stage #settingsModal .modal-scroll {
       padding: 12px;
     }
-
     #frameCanvas.compact-stage #settingsModal #photoThumbGrid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-
     #frameCanvas.compact-stage #settingsModal #presetRegionGrid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-
     #toastBanner {
       position: absolute;
       bottom: 24px;
@@ -665,48 +649,39 @@
       white-space: nowrap;
       pointer-events: none;
     }
-
     #frameCanvas.compact-stage #topBar {
       padding: 10px 12px 6px;
     }
-
     #frameCanvas.compact-stage #tabRatioBadge {
       display: none;
     }
-
     #frameCanvas.compact-stage #topBar button {
       height: 34px;
       min-width: 34px;
     }
-
     #frameCanvas.compact-stage #hourlyStrip {
       margin-top: 8px;
       padding-top: 8px;
     }
-
-    #frameCanvas.compact-stage #weatherTemp {
-      font-size: 28px;
-      line-height: 1.05;
-    }
-
-    #frameCanvas.compact-stage #weatherMainIcon {
-      width: 40px;
-      height: 40px;
-    }
-
     #frameCanvas.compact-stage #weatherCard {
-      border-radius: 18px;
+      border-radius: 20px;
     }
-
     #frameCanvas.ultra-compact #hourlyStrip,
     #frameCanvas.ultra-compact #photoCaptionRow {
       display: none;
     }
-
-    #frameCanvas.ultra-compact #weatherDesc {
-      font-size: 11px;
+    #frameCanvas.ultra-compact #clockBlock {
+      gap: 4px;
     }
-
+    #frameCanvas.ultra-compact #weatherCard {
+      border-radius: 18px;
+    }
+    #frameCanvas.ultra-compact #weatherLocationName {
+      font-size: 15px;
+    }
+    #frameCanvas.ultra-compact #weatherDesc {
+      font-size: 12px;
+    }
     /* Custom subtle scrollbar for modal */
     .modal-scroll::-webkit-scrollbar {
       width: 6px;
@@ -730,13 +705,10 @@
       <div id="slideB" class="slide-layer prev">
         <img id="imgB" class="slide-img" src="" alt="슬라이드 배경 사진" />
       </div>
-
       <!-- Readability gradient scrim -->
       <div class="ambient-scrim"></div>
-
       <!-- Night dimming overlay -->
       <div id="dimOverlay"></div>
-
       <!-- Top auto-hiding toolbar -->
       <header id="topBar" class="absolute top-0 left-0 right-0 z-20 flex items-center justify-between gap-2 px-4 sm:px-6 pt-4 pb-2">
         <!-- Left status pill -->
@@ -747,7 +719,6 @@
           <span id="photoCounter" class="tabular-nums text-slate-300 shrink-0">1 / 4</span>
           <span id="tabRatioBadge" class="hidden sm:inline-flex items-center rounded-full bg-sky-500/20 border border-sky-400/30 px-2 py-0.5 text-[11px] text-sky-200 shrink-0">가로모드 16:10</span>
         </div>
-
         <!-- Right quick controls -->
         <div class="flex items-center gap-1.5 sm:gap-2">
           <button id="btnPrevPhoto" type="button" title="이전 사진" class="glass-pill h-9 w-9 sm:h-10 sm:w-10 rounded-full flex items-center justify-center text-white/90 hover:bg-white/20 active:scale-95 transition">
@@ -775,15 +746,13 @@
           </button>
         </div>
       </header>
-
       <!-- Bottom HUD: DateTime (Left) + Weather (Right) -->
-      <section id="hudContainer" class="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-6 px-6 sm:px-9 pb-6 sm:pb-8 pt-10 pointer-events-none">
+      <section id="hudContainer" class="absolute inset-x-0 bottom-0 z-10 flex flex-col items-start justify-end gap-6 px-6 sm:px-9 pb-6 sm:pb-8 pt-10 pointer-events-none">
         <!-- DateTime Widget -->
         <div id="clockBlock" class="pointer-events-auto flex flex-col gap-1.5 min-w-0">
           <div class="flex items-center gap-2.5">
             <span id="dateText" class="text-base sm:text-xl md:text-2xl font-medium tracking-tight text-white/95 clock-shadow">2026년 12월 24일 목요일</span>
           </div>
-
           <div class="flex items-baseline gap-2.5 sm:gap-3.5">
             <span id="ampmBadge" class="text-sm sm:text-lg md:text-xl font-semibold text-sky-200/95 tracking-wide clock-shadow">오후</span>
             <div id="timeHM" class="clock-hm font-light text-white tabular-nums clock-shadow">11:10</div>
@@ -798,15 +767,13 @@
               </div>
             </div>
           </div>
-
           <div id="photoCaptionRow" class="flex items-center gap-2 text-xs sm:text-sm text-white/75 mt-0.5">
             <i data-lucide="image" class="w-3.5 h-3.5 text-white/60 shrink-0"></i>
             <span id="photoTitleText" class="truncate max-w-[280px] sm:max-w-[380px]">가을 숲길의 햇살</span>
           </div>
         </div>
-
         <!-- Weather Widget -->
-        <aside id="weatherCard" class="pointer-events-auto glass-hud rounded-2xl sm:rounded-3xl p-4 sm:p-5 w-full max-w-[360px] md:max-w-[390px] text-white transition hover:border-white/25">
+        <aside id="weatherCard" class="pointer-events-auto glass-hud rounded-2xl sm:rounded-3xl p-4 sm:p-5 w-full text-white transition hover:border-white/25">
           <!-- Location header -->
           <div class="flex items-center justify-between gap-2 mb-2.5">
             <button id="btnChangeLocation" type="button" class="flex items-center gap-1.5 text-left group min-w-0">
@@ -821,7 +788,6 @@
               </button>
             </div>
           </div>
-
           <!-- Weather body -->
           <div id="weatherContent">
             <div class="flex items-center justify-between gap-3">
@@ -836,7 +802,6 @@
                   <div id="weatherDesc" class="text-xs sm:text-sm text-sky-100/90 font-medium">날씨 불러오는 중</div>
                 </div>
               </div>
-
               <!-- Secondary metrics -->
               <div class="grid grid-cols-2 gap-x-3 gap-y-1 text-[11px] sm:text-xs text-white/80 tabular-nums text-right">
                 <div><span class="text-white/55">체감</span> <strong id="weatherFeels" class="font-medium text-white">--°</strong></div>
@@ -845,13 +810,11 @@
                 <div><span class="text-white/55">최저</span> <strong id="weatherMin" class="font-medium text-sky-200">--°</strong></div>
               </div>
             </div>
-
             <!-- Hourly forecast strip -->
             <div id="hourlyStrip" class="mt-3.5 pt-3 border-t border-white/12 grid grid-cols-5 gap-1 text-center">
               <!-- Populated dynamically -->
             </div>
           </div>
-
           <!-- Weather Error Fallback -->
           <div id="weatherErrorBox" class="hidden mt-2 rounded-xl bg-rose-500/20 border border-rose-300/30 p-2.5 text-xs text-rose-100 flex items-center justify-between gap-2">
             <span id="weatherErrorMsg">날씨 정보를 불러오지 못했습니다.</span>
@@ -859,7 +822,6 @@
           </div>
         </aside>
       </section>
-
       <!-- Settings & Integration Modal -->
       <div id="settingsModal" class="hidden absolute inset-0 z-40 flex items-center justify-center p-3 sm:p-5 bg-slate-950/75 backdrop-blur-md">
         <div class="w-full max-w-2xl max-h-[92%] flex flex-col rounded-3xl bg-slate-900/95 border border-white/15 shadow-2xl overflow-hidden text-slate-100">
@@ -878,7 +840,6 @@
               <i data-lucide="x" class="w-5 h-5"></i>
             </button>
           </div>
-
           <!-- Tabs -->
           <div class="grid grid-cols-3 gap-1 p-2 bg-slate-950/60 border-b border-white/10 text-xs sm:text-sm font-medium">
             <button data-tab="photos" type="button" class="tab-btn py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 bg-sky-500/20 text-sky-200 border border-sky-400/30 transition">
@@ -894,7 +855,6 @@
               <span>화면 · 시계</span>
             </button>
           </div>
-
           <!-- Modal Body -->
           <div class="flex-1 overflow-y-auto modal-scroll p-5 sm:p-6 space-y-5">
             <!-- TAB 1: GOOGLE PHOTOS & GALLERY -->
@@ -915,7 +875,6 @@
                   </div>
                   <span id="googleBadge" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-700 text-slate-300">미연동</span>
                 </div>
-
                 <div class="space-y-2">
                   <label for="googleClientIdInput" class="block text-xs font-medium text-slate-300">Google OAuth 2.0 웹 클라이언트 ID</label>
                   <div class="flex gap-2">
@@ -923,7 +882,6 @@
                     <button id="btnSaveClientId" type="button" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-medium text-white shrink-0 transition">저장</button>
                   </div>
                 </div>
-
                 <!-- Action buttons -->
                 <div class="flex flex-wrap items-center gap-2.5 pt-1">
                   <button id="btnConnectGooglePhotos" type="button" class="flex-1 min-w-[200px] py-2.5 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm flex items-center justify-center gap-2 transition active:scale-[0.99]">
@@ -935,13 +893,11 @@
                     <span>선택 창 다시 열기</span>
                   </button>
                 </div>
-
                 <!-- Live Google Photos status -->
                 <div id="googleStatusBox" class="hidden rounded-xl bg-slate-950/70 border border-white/10 p-3 text-xs text-slate-300 flex items-center justify-between gap-2">
                   <span id="googleStatusText">연결 준비 중...</span>
                   <button id="btnCancelPolling" type="button" class="hidden px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 shrink-0">취소</button>
                 </div>
-
                 <!-- Setup Guide Collapsible -->
                 <details class="rounded-xl bg-slate-950/50 border border-white/10 px-3.5 py-2.5 text-xs text-slate-300">
                   <summary class="cursor-pointer font-medium text-sky-300 flex items-center justify-between">
@@ -960,7 +916,6 @@
                   </div>
                 </details>
               </div>
-
               <!-- Local Device Photos Upload -->
               <div class="rounded-2xl bg-slate-800/60 border border-white/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
@@ -975,7 +930,6 @@
                   <input id="localPhotoInput" type="file" accept="image/*" multiple class="hidden" />
                 </label>
               </div>
-
               <!-- Current Slideshow Photo List -->
               <div class="space-y-2.5">
                 <div class="flex items-center justify-between">
@@ -987,7 +941,6 @@
                 </div>
               </div>
             </div>
-
             <!-- TAB 2: WEATHER LOCATION (CITY / DONG) -->
             <div id="tab-weather" class="tab-panel hidden space-y-5">
               <div class="rounded-2xl bg-slate-800/60 border border-white/10 p-4 space-y-3.5">
@@ -997,22 +950,18 @@
                     무료 Open-Meteo 실시간 날씨 API와 한국 행정구역 좌표 검색을 연동합니다. (API 키 불필요)
                   </p>
                 </div>
-
                 <form id="locationSearchForm" class="flex gap-2">
                   <input id="locationSearchInput" type="text" placeholder="예: 구리시 교문동, 강남구 역삼동, 분당구 정자동" class="flex-1 min-w-0 rounded-xl bg-slate-950/80 border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
                   <button id="btnSearchLocation" type="submit" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm shrink-0 transition">검색</button>
                 </form>
-
                 <!-- Search Results -->
                 <div id="locationSearchResults" class="space-y-1.5"></div>
-
                 <!-- GPS button -->
                 <button id="btnUseCurrentGps" type="button" class="w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm text-slate-200 flex items-center justify-center gap-2 transition">
                   <i data-lucide="locate-fixed" class="w-4 h-4 text-sky-300"></i>
                   <span>현재 GPS 위치로 자동 설정</span>
                 </button>
               </div>
-
               <!-- Quick Preset Regions -->
               <div class="space-y-2.5">
                 <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">빠른 행정구역(동) 선택</h3>
@@ -1021,7 +970,6 @@
                 </div>
               </div>
             </div>
-
             <!-- TAB 3: DISPLAY & CLOCK SETTINGS -->
             <div id="tab-display" class="tab-panel hidden space-y-4">
               <!-- Clock format -->
@@ -1034,7 +982,6 @@
                   <span class="toggle-knob inline-block h-5 w-5 transform rounded-full bg-white transition translate-x-1"></span>
                 </button>
               </div>
-
               <!-- Slideshow interval -->
               <div class="rounded-2xl bg-slate-800/60 border border-white/10 p-4 space-y-2.5">
                 <h3 class="text-sm font-semibold text-white">사진 자동 전환 간격</h3>
@@ -1045,7 +992,6 @@
                   <button data-sec="60" type="button" class="interval-btn py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/5 border border-white/10 text-slate-300 hover:bg-white/15">1분</button>
                 </div>
               </div>
-
               <!-- Image fit & Ken Burns -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div class="rounded-2xl bg-slate-800/60 border border-white/10 p-4 flex items-center justify-between gap-3">
@@ -1057,7 +1003,6 @@
                     <span class="toggle-knob inline-block h-5 w-5 transform rounded-full bg-white transition translate-x-6"></span>
                   </button>
                 </div>
-
                 <div class="rounded-2xl bg-slate-800/60 border border-white/10 p-4 flex items-center justify-between gap-3">
                   <div>
                     <h3 class="text-sm font-semibold text-white">원본 비율 전체 보기</h3>
@@ -1068,7 +1013,6 @@
                   </button>
                 </div>
               </div>
-
               <!-- Night Brightness -->
               <div class="rounded-2xl bg-slate-800/60 border border-white/10 p-4 space-y-2.5">
                 <div class="flex items-center justify-between">
@@ -1077,7 +1021,6 @@
                 </div>
                 <input id="brightnessSlider" type="range" min="30" max="100" value="100" class="w-full accent-sky-400 cursor-pointer" />
               </div>
-
               <!-- Landscape Lock & Rotation Direction -->
               <div class="rounded-2xl bg-slate-800/60 border border-white/10 p-4 space-y-3">
                 <div class="flex items-center justify-between gap-4">
@@ -1094,7 +1037,6 @@
                   <button data-dir="ccw" type="button" class="dir-btn py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/5 border border-white/10 text-slate-300 hover:bg-white/15">왼쪽 가로 (270°)</button>
                 </div>
               </div>
-
               <!-- Galaxy Tab A 16:10 Preview Toggle -->
               <div class="rounded-2xl bg-slate-800/60 border border-white/10 p-4 flex items-center justify-between gap-4">
                 <div>
@@ -1109,18 +1051,15 @@
           </div>
         </div>
       </div>
-
       <!-- Toast Notification -->
       <div id="toastBanner" class="pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-slate-900/95 border border-white/15 text-xs sm:text-sm text-white shadow-xl opacity-0 translate-y-3 transition-all duration-300 whitespace-nowrap">
         알림
       </div>
     </main>
   </div>
-
   <script>
     (function () {
       'use strict';
-
       // Default embedded high-resolution sample photos
       const SAMPLE_PHOTOS = [
         {
@@ -1148,7 +1087,6 @@
           source: 'sample'
         }
       ];
-
       // Preset Korean regions (시/구/동) with verified coordinates
       const PRESET_REGIONS = [
         { name: '구리시 교문동', region: '경기도 구리시', lat: 37.5947, lon: 127.1428 },
@@ -1158,7 +1096,6 @@
         { name: '해운대구 우동', region: '부산광역시 해운대구', lat: 35.1631, lon: 129.1586 },
         { name: '제주시 애월읍', region: '제주특별자치도 제주시', lat: 33.4628, lon: 126.3292 }
       ];
-
       // WMO Weather Code -> Korean label + Lucide icon + accent color
       const WMO_MAP = {
         0: { label: '맑음', icon: 'sun', color: 'text-amber-300' },
@@ -1188,9 +1125,7 @@
         96: { label: '우박 동반 뇌우', icon: 'cloud-lightning', color: 'text-yellow-300' },
         99: { label: '강한 뇌우', icon: 'cloud-lightning', color: 'text-amber-300' }
       };
-
       const WEEKDAYS_KO = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
-
       // Safe localStorage helpers
       function loadStored(key, fallback) {
         try {
@@ -1200,7 +1135,6 @@
           return fallback;
         }
       }
-
       function saveStored(key, value) {
         try {
           localStorage.setItem(key, JSON.stringify(value));
@@ -1208,7 +1142,6 @@
           // Ignore storage errors in restricted environments
         }
       }
-
       // Application State
       const savedPrefs = loadStored('tabframe_prefs_v1', {});
       const state = {
@@ -1237,7 +1170,6 @@
         hudHideTimer: null,
         toastTimer: null
       };
-
       // DOM elements
       const el = {
         appShell: document.getElementById('appShell'),
@@ -1316,7 +1248,6 @@
         toggleTabPreview: document.getElementById('toggleTabPreview'),
         toastBanner: document.getElementById('toastBanner')
       };
-
       function persistPrefs() {
         saveStored('tabframe_prefs_v1', {
           intervalSec: state.intervalSec,
@@ -1330,7 +1261,6 @@
           googleClientId: state.googleClientId
         });
       }
-
       function showToast(msg) {
         if (state.toastTimer) clearTimeout(state.toastTimer);
         el.toastBanner.textContent = msg;
@@ -1341,13 +1271,11 @@
           el.toastBanner.classList.remove('opacity-100', 'translate-y-0');
         }, 2800);
       }
-
       function refreshIcons() {
         if (window.lucide && typeof window.lucide.createIcons === 'function') {
           window.lucide.createIcons();
         }
       }
-
       /* =========================
          1. DATETIME (날짜, 시간, 초)
          ========================= */
@@ -1357,13 +1285,10 @@
         const month = now.getMonth() + 1;
         const day = now.getDate();
         const weekday = WEEKDAYS_KO[now.getDay()];
-
         el.dateText.textContent = `${year}년 ${month}월 ${day}일 ${weekday}`;
-
         let hours = now.getHours();
         const minutes = String(now.getMinutes()).padStart(2, '0');
         const seconds = String(now.getSeconds()).padStart(2, '0');
-
         if (state.use24Hour) {
           el.ampmBadge.classList.add('hidden');
           el.timeHM.textContent = `${String(hours).padStart(2, '0')}:${minutes}`;
@@ -1371,20 +1296,17 @@
           el.ampmBadge.classList.remove('hidden');
           el.ampmBadge.textContent = hours < 12 ? '오전' : '오후';
           const h12 = hours % 12 === 0 ? 12 : hours % 12;
-          el.timeHM.textContent = `${String(h12).padStart(2, '0')}:${minutes}`;
+          el.timeHM.textContent = `${h12}:${minutes}`;
         }
-
         el.timeSec.textContent = seconds;
         const pct = ((now.getSeconds() + 1) / 60) * 100;
         el.secProgress.style.width = `${pct.toFixed(1)}%`;
       }
-
       function startClock() {
         if (state.clockTimer) clearInterval(state.clockTimer);
         updateClock();
         state.clockTimer = setInterval(updateClock, 1000);
       }
-
       /* =========================
          2. PHOTOS SLIDESHOW ENGINE
          ========================= */
@@ -1393,7 +1315,6 @@
         if (source === 'local') return { label: '기기 사진', dotClass: 'bg-emerald-400' };
         return { label: '기본 갤러리', dotClass: 'bg-amber-300' };
       }
-
       function applyImageClasses(imgEl, animate) {
         imgEl.classList.toggle('fit-contain', state.imageFit === 'contain');
         imgEl.classList.remove('ken-burns');
@@ -1403,22 +1324,18 @@
           imgEl.classList.add('ken-burns');
         }
       }
-
       function showPhoto(index, immediate) {
         if (!state.photos.length) return;
         const safeIdx = ((index % state.photos.length) + state.photos.length) % state.photos.length;
         state.currentIndex = safeIdx;
         const photo = state.photos[safeIdx];
-
         const nextLayer = state.activeLayer === 'A' ? 'B' : 'A';
         const incomingLayerEl = nextLayer === 'A' ? el.slideA : el.slideB;
         const outgoingLayerEl = nextLayer === 'A' ? el.slideB : el.slideA;
         const incomingImgEl = nextLayer === 'A' ? el.imgA : el.imgB;
-
         incomingImgEl.src = photo.src;
         incomingImgEl.alt = photo.title || '슬라이드 사진';
         applyImageClasses(incomingImgEl, true);
-
         if (immediate) {
           incomingLayerEl.style.transition = 'none';
           outgoingLayerEl.style.transition = 'none';
@@ -1426,27 +1343,22 @@
           incomingLayerEl.style.transition = '';
           outgoingLayerEl.style.transition = '';
         }
-
         incomingLayerEl.classList.add('active');
         incomingLayerEl.classList.remove('prev');
         outgoingLayerEl.classList.remove('active');
         outgoingLayerEl.classList.add('prev');
-
         if (immediate) {
           void incomingLayerEl.offsetWidth;
           incomingLayerEl.style.transition = '';
           outgoingLayerEl.style.transition = '';
         }
-
         state.activeLayer = nextLayer;
-
         const meta = getSourceMeta(photo.source);
         el.photoSourceLabel.textContent = meta.label;
         el.sourceDot.className = `h-2 w-2 rounded-full shrink-0 ${meta.dotClass}`;
         el.photoCounter.textContent = `${safeIdx + 1} / ${state.photos.length}`;
         el.photoTitleText.textContent = photo.title || '사진';
       }
-
       function resetSlideTimer() {
         if (state.slideTimer) {
           clearInterval(state.slideTimer);
@@ -1458,7 +1370,6 @@
           }, state.intervalSec * 1000);
         }
       }
-
       function togglePlayPause() {
         state.isPlaying = !state.isPlaying;
         el.playPauseIcon.setAttribute('data-lucide', state.isPlaying ? 'pause' : 'play');
@@ -1466,18 +1377,15 @@
         resetSlideTimer();
         showToast(state.isPlaying ? '슬라이드쇼 재생' : '슬라이드쇼 일시정지');
       }
-
       function renderPhotoThumbGrid() {
         el.photoListCount.textContent = String(state.photos.length);
         el.photoThumbGrid.innerHTML = '';
-
         state.photos.forEach((photo, idx) => {
           const meta = getSourceMeta(photo.source);
           const card = document.createElement('div');
           card.className = `relative group rounded-xl overflow-hidden border aspect-[16/10] bg-slate-950 cursor-pointer ${
             idx === state.currentIndex ? 'border-sky-400 ring-2 ring-sky-400/40' : 'border-white/10'
           }`;
-
           card.innerHTML = `
             <img src="${photo.src}" alt="" class="w-full h-full object-cover" />
             <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-2 py-1 flex items-center justify-between gap-1">
@@ -1485,7 +1393,6 @@
               <button type="button" data-del-id="${photo.id}" title="삭제" class="del-photo-btn h-5 w-5 rounded-full bg-black/55 hover:bg-rose-500 text-white flex items-center justify-center text-[11px] shrink-0">×</button>
             </div>
           `;
-
           card.addEventListener('click', (e) => {
             if (e.target.closest('.del-photo-btn')) {
               e.stopPropagation();
@@ -1509,11 +1416,9 @@
             resetSlideTimer();
             renderPhotoThumbGrid();
           });
-
           el.photoThumbGrid.appendChild(card);
         });
       }
-
       /* =========================
          2B. GOOGLE PHOTOS PICKER API
          ========================= */
@@ -1522,7 +1427,6 @@
         el.googleStatusText.textContent = msg;
         el.btnCancelPolling.classList.toggle('hidden', !showCancel);
       }
-
       function stopGooglePolling() {
         if (state.pollingTimer) {
           clearTimeout(state.pollingTimer);
@@ -1530,7 +1434,6 @@
         }
         el.btnCancelPolling.classList.add('hidden');
       }
-
       async function fetchPickedMediaItems(sessionId, accessToken) {
         setGoogleStatus('선택한 구글 포토 사진을 불러오는 중...', false);
         try {
@@ -1543,12 +1446,10 @@
           const items = (data.mediaItems || []).filter(
             (item) => item.mediaFile && item.mediaFile.mimeType && item.mediaFile.mimeType.startsWith('image/')
           );
-
           if (!items.length) {
             setGoogleStatus('선택된 사진이 없습니다. 이미지를 선택한 뒤 완료를 눌러주세요.', false);
             return;
           }
-
           const loadedPhotos = [];
           for (let i = 0; i < items.length; i++) {
             const item = items[i];
@@ -1567,12 +1468,10 @@
               source: 'google'
             });
           }
-
           if (!loadedPhotos.length) {
             setGoogleStatus('사진 이미지를 다운로드하지 못했습니다. 잠시 후 다시 시도해주세요.', false);
             return;
           }
-
           // Replace sample photos if only samples were active, otherwise prepend
           const onlySamples = state.photos.every((p) => p.source === 'sample');
           state.photos = onlySamples ? loadedPhotos : [...loadedPhotos, ...state.photos];
@@ -1580,7 +1479,6 @@
           showPhoto(0, false);
           resetSlideTimer();
           renderPhotoThumbGrid();
-
           el.googleBadge.textContent = `연동됨 (${loadedPhotos.length}장)`;
           el.googleBadge.className = 'shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-500/25 text-emerald-200 border border-emerald-400/35';
           el.btnOpenPickerAgain.classList.add('hidden');
@@ -1590,7 +1488,6 @@
           setGoogleStatus(`구글 포토 항목 조회 실패: ${err.message}`, false);
         }
       }
-
       async function pollPickerSession(sessionId, accessToken) {
         try {
           const res = await fetch(`https://photospicker.googleapis.com/v1/sessions/${encodeURIComponent(sessionId)}`, {
@@ -1598,13 +1495,11 @@
           });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const session = await res.json();
-
           if (session.mediaItemsSet) {
             stopGooglePolling();
             await fetchPickedMediaItems(sessionId, accessToken);
             return;
           }
-
           const pollSec = Math.max(3, parseInt((session.pollingConfig && session.pollingConfig.pollInterval) || '4', 10));
           setGoogleStatus('구글 포토 창에서 사진을 선택하고 [완료]를 눌러주세요. 대기 중...', true);
           state.pollingTimer = setTimeout(() => pollPickerSession(sessionId, accessToken), pollSec * 1000);
@@ -1613,7 +1508,6 @@
           setGoogleStatus(`세션 확인 중 오류 발생: ${err.message}`, false);
         }
       }
-
       async function startGooglePhotosPickerSession(accessToken) {
         setGoogleStatus('Google Photos Picker 세션을 생성하는 중...', false);
         try {
@@ -1625,21 +1519,17 @@
             },
             body: JSON.stringify({})
           });
-
           if (!res.ok) {
             const errText = await res.text();
             throw new Error(`HTTP ${res.status} (${errText.slice(0, 80)})`);
           }
-
           const session = await res.json();
           state.googleSessionId = session.id;
           // Avoid /autoclose on mobile browsers/WebViews where programmatic window.close() can stall
           state.googlePickerUri = session.pickerUri || null;
-
           if (!state.googlePickerUri) {
             throw new Error('pickerUri를 받지 못했습니다.');
           }
-
           el.btnOpenPickerAgain.classList.remove('hidden');
           const pickerWin = window.open(state.googlePickerUri, '_blank', 'noopener');
           if (!pickerWin) {
@@ -1650,7 +1540,6 @@
           setGoogleStatus(`세션 생성 실패: ${err.message}. Google Cloud에서 Photos Picker API가 활성화되어 있는지 확인해주세요.`, false);
         }
       }
-
       function handleConnectGooglePhotos() {
         const clientId = el.googleClientIdInput.value.trim();
         if (!clientId) {
@@ -1660,12 +1549,10 @@
         }
         state.googleClientId = clientId;
         persistPrefs();
-
         if (!window.google || !window.google.accounts || !window.google.accounts.oauth2) {
           setGoogleStatus('Google 로그인 스크립트가 아직 로드되지 않았습니다. 인터넷 연결을 확인한 뒤 다시 눌러주세요.', false);
           return;
         }
-
         try {
           const tokenClient = window.google.accounts.oauth2.initTokenClient({
             client_id: clientId,
@@ -1689,7 +1576,6 @@
           setGoogleStatus(`OAuth 초기화 오류: ${err.message}`, false);
         }
       }
-
       /* =========================
          3. WEATHER (FREE OPEN-METEO + KOREAN DONG SEARCH)
          ========================= */
@@ -1703,50 +1589,40 @@
         }
         return base;
       }
-
       async function fetchWeather() {
         const { lat, lon, name } = state.location;
         el.weatherLocationName.textContent = name;
         el.weatherErrorBox.classList.add('hidden');
         el.refreshWeatherIcon.classList.add('animate-spin');
-
         const url =
           `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}` +
           `&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,is_day` +
           `&hourly=temperature_2m,weather_code,precipitation_probability` +
           `&daily=temperature_2m_max,temperature_2m_min` +
           `&timezone=Asia%2FSeoul&forecast_days=2`;
-
         try {
           const res = await fetch(url);
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data = await res.json();
-
           if (!data.current) throw new Error('날씨 데이터 없음');
-
           const cur = data.current;
           const info = getWmoInfo(cur.weather_code, cur.is_day);
-
           el.weatherTemp.textContent = `${Math.round(cur.temperature_2m)}°`;
           el.weatherDesc.textContent = `${info.label} · 바람 ${Math.round(cur.wind_speed_10m)}km/h`;
           el.weatherFeels.textContent = `${Math.round(cur.apparent_temperature)}°`;
           el.weatherHumidity.textContent = `${Math.round(cur.relative_humidity_2m)}%`;
-
           if (data.daily && data.daily.temperature_2m_max && data.daily.temperature_2m_min) {
             el.weatherMax.textContent = `${Math.round(data.daily.temperature_2m_max[0])}°`;
             el.weatherMin.textContent = `${Math.round(data.daily.temperature_2m_min[0])}°`;
           }
-
           el.weatherMainIcon.className = `w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/10 flex items-center justify-center shrink-0 ${info.color}`;
           el.weatherMainIcon.innerHTML = `<i data-lucide="${info.icon}" class="w-7 h-7 sm:w-8 sm:h-8"></i>`;
-
           // Build next 5-hour forecast
           el.hourlyStrip.innerHTML = '';
           if (data.hourly && Array.isArray(data.hourly.time)) {
             const nowMs = Date.now();
             let startIdx = data.hourly.time.findIndex((t) => new Date(t).getTime() >= nowMs);
             if (startIdx < 0) startIdx = 0;
-
             for (let i = 0; i < 5; i++) {
               const idx = startIdx + i;
               if (idx >= data.hourly.time.length) break;
@@ -1758,7 +1634,6 @@
               const hProb = data.hourly.precipitation_probability ? data.hourly.precipitation_probability[idx] : 0;
               const hIsDay = hr >= 6 && hr < 19 ? 1 : 0;
               const hInfo = getWmoInfo(hCode, hIsDay);
-
               const cell = document.createElement('div');
               cell.className = 'flex flex-col items-center gap-1 py-1 rounded-xl bg-white/5';
               cell.innerHTML = `
@@ -1770,7 +1645,6 @@
               el.hourlyStrip.appendChild(cell);
             }
           }
-
           const now = new Date();
           el.weatherUpdatedTime.textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} 기준`;
           refreshIcons();
@@ -1782,21 +1656,18 @@
           el.refreshWeatherIcon.classList.remove('animate-spin');
         }
       }
-
       function startWeatherAutoRefresh() {
         if (state.weatherTimer) clearInterval(state.weatherTimer);
         fetchWeather();
         // Refresh every 15 minutes
         state.weatherTimer = setInterval(fetchWeather, 15 * 60 * 1000);
       }
-
       // Format clean Korean administrative display name from Nominatim result
       function formatKoreanPlaceName(item, fallbackQuery) {
         const addr = item.address || {};
         const dong = addr.quarter || addr.neighbourhood || addr.suburb || addr.village || addr.town || '';
         const guOrSi = addr.city_district || addr.borough || addr.city || addr.county || '';
         const province = addr.province || addr.state || '';
-
         if (guOrSi && dong && guOrSi !== dong) {
           return {
             name: `${guOrSi} ${dong}`,
@@ -1809,15 +1680,11 @@
         const firstPart = (item.display_name || fallbackQuery).split(',').slice(0, 2).join(' ').trim();
         return { name: firstPart || fallbackQuery, region: item.display_name || '' };
       }
-
       async function searchKoreanLocation(query) {
         const q = query.trim();
         if (!q) return;
-
         el.locationSearchResults.innerHTML = '<div class="text-xs text-slate-400 py-2">행정구역 좌표를 검색하는 중...</div>';
-
         let candidates = [];
-
         // 1) Primary: OpenStreetMap Nominatim (great for Korean 시/구/동)
         try {
           const nomUrl = `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&countrycodes=kr&accept-language=ko&limit=5&q=${encodeURIComponent(q)}`;
@@ -1837,7 +1704,6 @@
         } catch (e) {
           // Proceed to fallback
         }
-
         // 2) Fallback: Open-Meteo Geocoding API
         if (!candidates.length) {
           try {
@@ -1856,15 +1722,12 @@
             // Both failed
           }
         }
-
         el.locationSearchResults.innerHTML = '';
-
         if (!candidates.length) {
           el.locationSearchResults.innerHTML =
             '<div class="text-xs text-rose-300 py-2">검색 결과가 없습니다. 예: "구리시 교문동", "강남구 역삼동"처럼 시/구와 동을 함께 입력해보세요.</div>';
           return;
         }
-
         candidates.forEach((loc) => {
           const btn = document.createElement('button');
           btn.type = 'button';
@@ -1887,7 +1750,6 @@
           el.locationSearchResults.appendChild(btn);
         });
       }
-
       function handleUseCurrentGps() {
         if (!navigator.geolocation) {
           showToast('이 브라우저에서는 GPS 위치를 지원하지 않습니다.');
@@ -1900,7 +1762,6 @@
             const lon = pos.coords.longitude;
             let name = '현재 위치';
             let region = `${lat.toFixed(3)}, ${lon.toFixed(3)}`;
-
             try {
               const revUrl = `https://nominatim.openstreetmap.org/reverse?format=json&addressdetails=1&accept-language=ko&lat=${lat}&lon=${lon}`;
               const res = await fetch(revUrl);
@@ -1913,7 +1774,6 @@
             } catch (e) {
               // Keep coordinates fallback
             }
-
             state.location = { name, region, lat, lon };
             persistPrefs();
             fetchWeather();
@@ -1927,7 +1787,6 @@
           { enableHighAccuracy: false, timeout: 8000 }
         );
       }
-
       function renderPresetRegions() {
         el.presetRegionGrid.innerHTML = '';
         PRESET_REGIONS.forEach((loc) => {
@@ -1954,7 +1813,6 @@
           el.presetRegionGrid.appendChild(btn);
         });
       }
-
       /* =========================
          4. CONTROLS, WAKE LOCK, FULLSCREEN, MODAL
          ========================= */
@@ -1968,26 +1826,22 @@
           knob.classList.toggle('translate-x-1', !checked);
         }
       }
-
       function syncDisplaySettingsUI() {
         setSwitchUI(el.toggle24Hour, state.use24Hour);
         setSwitchUI(el.toggleKenBurns, state.kenBurns);
         setSwitchUI(el.toggleImageFit, state.imageFit === 'contain');
         setSwitchUI(el.toggleForceLandscape, state.forceLandscape);
         setSwitchUI(el.toggleTabPreview, state.tabPreviewMode);
-
         el.landscapeDirOptions.querySelectorAll('.dir-btn').forEach((btn) => {
           const active = btn.getAttribute('data-dir') === state.landscapeDir;
           btn.className = active
             ? 'dir-btn py-2 rounded-xl text-xs sm:text-sm font-medium bg-sky-500/25 border border-sky-400/50 text-sky-100'
             : 'dir-btn py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/5 border border-white/10 text-slate-300 hover:bg-white/15';
         });
-
         el.brightnessSlider.value = String(state.brightness);
         el.brightnessVal.textContent = `${state.brightness}%`;
         const dimOpacity = (100 - state.brightness) / 100;
         el.dimOverlay.style.opacity = String(dimOpacity.toFixed(2));
-
         el.intervalOptions.querySelectorAll('.interval-btn').forEach((btn) => {
           const sec = Number(btn.getAttribute('data-sec'));
           const active = sec === state.intervalSec;
@@ -1996,7 +1850,6 @@
             : 'interval-btn py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/5 border border-white/10 text-slate-300 hover:bg-white/15';
         });
       }
-
       async function toggleWakeLock() {
         if (!('wakeLock' in navigator)) {
           showToast('이 기기/브라우저는 화면 꺼짐 방지 API를 지원하지 않습니다.');
@@ -2026,19 +1879,15 @@
           showToast('화면 꺼짐 유지를 활성화할 수 없습니다.');
         }
       }
-
       function applyLandscapeOrientation() {
         const vv = window.visualViewport;
         const vw = Math.round((vv && vv.width) || window.innerWidth || document.documentElement.clientWidth || 1280);
         const vh = Math.round((vv && vv.height) || window.innerHeight || document.documentElement.clientHeight || 800);
-
         el.appShell.style.width = `${vw}px`;
         el.appShell.style.height = `${vh}px`;
-
         let stageW = vw;
         let stageH = vh;
         let transformStr = 'translate(-50%, -50%)';
-
         if (state.tabPreviewMode) {
           const pad = 32;
           const availW = Math.max(320, vw - pad);
@@ -2054,41 +1903,77 @@
             transformStr = `translate(-50%, -50%) rotate(${deg}deg)`;
           }
         }
-
         el.frameCanvas.style.width = `${stageW}px`;
         el.frameCanvas.style.height = `${stageH}px`;
         el.frameCanvas.style.transform = transformStr;
-
         const clampNum = (val, minVal, maxVal) => Math.round(Math.max(minVal, Math.min(maxVal, val)));
-        const clockHmPx = clampNum(Math.min(stageW * 0.085, stageH * 0.16), 40, 100);
-        const clockSecPx = clampNum(Math.min(stageW * 0.03, stageH * 0.055), 18, 36);
-        const datePx = clampNum(Math.min(stageW * 0.022, stageH * 0.038), 14, 24);
-        const hudPadY = clampNum(stageH * 0.035, 12, 32);
+        const isCompactStage = stageH < 560 || stageW < 860;
+        const isUltraCompact = stageH < 430;
+        const clockHmPx = isUltraCompact
+          ? clampNum(Math.min(stageW * 0.11, stageH * 0.18), 54, 96)
+          : clampNum(Math.min(stageW * 0.125, stageH * 0.21), 58, 152);
+        const clockSecPx = isUltraCompact
+          ? clampNum(Math.min(stageW * 0.036, stageH * 0.06), 20, 34)
+          : clampNum(Math.min(stageW * 0.04, stageH * 0.068), 22, 46);
+        const datePx = isUltraCompact
+          ? clampNum(Math.min(stageW * 0.025, stageH * 0.042), 16, 24)
+          : clampNum(Math.min(stageW * 0.028, stageH * 0.048), 18, 32);
+        const ampmPx = isUltraCompact
+          ? clampNum(Math.min(stageW * 0.024, stageH * 0.04), 15, 22)
+          : clampNum(Math.min(stageW * 0.026, stageH * 0.044), 16, 30);
+        const hudPadY = isUltraCompact ? clampNum(stageH * 0.028, 10, 18) : clampNum(stageH * 0.035, 14, 32);
         const hudPadX = clampNum(stageW * 0.03, 14, 36);
-        const hudGap = clampNum(stageW * 0.025, 12, 28);
-        const weatherW = clampNum(stageW * 0.42, 240, 380);
-        const weatherPadY = clampNum(stageH * 0.024, 10, 20);
-        const weatherPadX = clampNum(stageW * 0.018, 12, 22);
-
+        const hudGap = isUltraCompact ? clampNum(stageH * 0.024, 10, 18) : clampNum(stageH * 0.032, 16, 34);
+        const weatherW = clampNum(stageW * 0.54, 300, 580);
+        const weatherPadY = isUltraCompact ? clampNum(stageH * 0.022, 10, 16) : clampNum(stageH * 0.026, 12, 24);
+        const weatherPadX = clampNum(stageW * 0.022, 14, 28);
+        const weatherTempPx = isUltraCompact
+          ? clampNum(Math.min(stageW * 0.046, stageH * 0.072), 28, 42)
+          : clampNum(Math.min(stageW * 0.05, stageH * 0.08), 32, 56);
+        const weatherIconPx = isUltraCompact
+          ? clampNum(Math.min(stageW * 0.052, stageH * 0.082), 38, 52)
+          : clampNum(Math.min(stageW * 0.06, stageH * 0.09), 44, 68);
+        const weatherLocPx = clampNum(Math.min(stageW * 0.018, stageH * 0.028), 16, 20);
+        const weatherDescPx = clampNum(Math.min(stageW * 0.014, stageH * 0.022), 13, 16);
+        const weatherMetricPx = clampNum(Math.min(stageW * 0.013, stageH * 0.021), 12, 15);
+        const hourlyTextPx = clampNum(Math.min(stageW * 0.012, stageH * 0.019), 11, 14);
+        const hourlyIconPx = clampNum(Math.min(stageW * 0.018, stageH * 0.028), 16, 22);
+        const hourlyPadY = clampNum(stageH * 0.01, 6, 12);
         el.frameCanvas.style.setProperty('--stage-w', `${stageW}px`);
         el.frameCanvas.style.setProperty('--stage-h', `${stageH}px`);
         el.frameCanvas.style.setProperty('--clock-hm-size', `${clockHmPx}px`);
         el.frameCanvas.style.setProperty('--clock-sec-size', `${clockSecPx}px`);
         el.frameCanvas.style.setProperty('--date-size', `${datePx}px`);
+        el.frameCanvas.style.setProperty('--ampm-size', `${ampmPx}px`);
         el.frameCanvas.style.setProperty('--hud-pad-y', `${hudPadY}px`);
         el.frameCanvas.style.setProperty('--hud-pad-x', `${hudPadX}px`);
         el.frameCanvas.style.setProperty('--hud-gap', `${hudGap}px`);
         el.frameCanvas.style.setProperty('--weather-w', `${weatherW}px`);
         el.frameCanvas.style.setProperty('--weather-pad-y', `${weatherPadY}px`);
         el.frameCanvas.style.setProperty('--weather-pad-x', `${weatherPadX}px`);
-
+        el.frameCanvas.style.setProperty('--weather-temp-size', `${weatherTempPx}px`);
+        el.frameCanvas.style.setProperty('--weather-icon-size', `${weatherIconPx}px`);
+        el.frameCanvas.style.setProperty('--weather-loc-size', `${weatherLocPx}px`);
+        el.frameCanvas.style.setProperty('--weather-desc-size', `${weatherDescPx}px`);
+        el.frameCanvas.style.setProperty('--weather-metric-size', `${weatherMetricPx}px`);
+        el.frameCanvas.style.setProperty('--hourly-text-size', `${hourlyTextPx}px`);
+        el.frameCanvas.style.setProperty('--hourly-icon-size', `${hourlyIconPx}px`);
+        el.frameCanvas.style.setProperty('--hourly-pad-y', `${hourlyPadY}px`);
         // Direct inline px fallbacks for older Android WebView / Samsung Internet
         if (el.timeHM) el.timeHM.style.fontSize = `${clockHmPx}px`;
         if (el.timeSec) el.timeSec.style.fontSize = `${clockSecPx}px`;
         if (el.dateText) el.dateText.style.fontSize = `${datePx}px`;
+        if (el.ampmBadge) el.ampmBadge.style.fontSize = `${ampmPx}px`;
+        if (el.weatherTemp) el.weatherTemp.style.fontSize = `${weatherTempPx}px`;
+        if (el.weatherLocationName) el.weatherLocationName.style.fontSize = `${weatherLocPx}px`;
+        if (el.weatherDesc) el.weatherDesc.style.fontSize = `${weatherDescPx}px`;
+        if (el.weatherMainIcon) {
+          el.weatherMainIcon.style.width = `${weatherIconPx}px`;
+          el.weatherMainIcon.style.height = `${weatherIconPx}px`;
+        }
         const hudEl = document.getElementById('hudContainer');
         if (hudEl) {
-          hudEl.style.padding = `24px ${hudPadX}px ${hudPadY}px ${hudPadX}px`;
+          hudEl.style.padding = `${isUltraCompact ? 12 : 24}px ${hudPadX}px ${hudPadY}px ${hudPadX}px`;
           hudEl.style.gap = `${hudGap}px`;
         }
         const weatherEl = document.getElementById('weatherCard');
@@ -2096,11 +1981,9 @@
           weatherEl.style.width = `${weatherW}px`;
           weatherEl.style.padding = `${weatherPadY}px ${weatherPadX}px`;
         }
-
-        el.frameCanvas.classList.toggle('compact-stage', stageH < 560 || stageW < 860);
-        el.frameCanvas.classList.toggle('ultra-compact', stageH < 390);
+        el.frameCanvas.classList.toggle('compact-stage', isCompactStage);
+        el.frameCanvas.classList.toggle('ultra-compact', isUltraCompact);
       }
-
       async function toggleFullscreen() {
         try {
           if (!document.fullscreenElement) {
@@ -2126,7 +2009,6 @@
           showToast('이 환경에서는 전체화면 전환이 제한되어 있습니다.');
         }
       }
-
       function revealTopBar() {
         el.topBar.classList.remove('hud-hidden');
         if (state.hudHideTimer) clearTimeout(state.hudHideTimer);
@@ -2136,7 +2018,6 @@
           }
         }, 6500);
       }
-
       function switchModalTab(tabName) {
         document.querySelectorAll('.tab-btn').forEach((btn) => {
           const isMatch = btn.getAttribute('data-tab') === tabName;
@@ -2148,7 +2029,6 @@
           panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
         });
       }
-
       function openSettingsModal(initialTab) {
         el.settingsModal.classList.remove('hidden');
         if (state.hudHideTimer) clearTimeout(state.hudHideTimer);
@@ -2159,12 +2039,10 @@
         syncDisplaySettingsUI();
         refreshIcons();
       }
-
       function closeSettingsModal() {
         el.settingsModal.classList.add('hidden');
         revealTopBar();
       }
-
       function copyTextSafe(text) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(
@@ -2175,7 +2053,6 @@
           fallbackCopy(text);
         }
       }
-
       function fallbackCopy(text) {
         const ta = document.createElement('textarea');
         ta.value = text;
@@ -2191,7 +2068,6 @@
         }
         document.body.removeChild(ta);
       }
-
       /* =========================
          5. EVENT BINDINGS & INIT
          ========================= */
@@ -2201,24 +2077,20 @@
           if (e.target.closest('#settingsModal')) return;
           revealTopBar();
         });
-
         el.btnPrevPhoto.addEventListener('click', (e) => {
           e.stopPropagation();
           showPhoto(state.currentIndex - 1, false);
           resetSlideTimer();
         });
-
         el.btnNextPhoto.addEventListener('click', (e) => {
           e.stopPropagation();
           showPhoto(state.currentIndex + 1, false);
           resetSlideTimer();
         });
-
         el.btnPlayPause.addEventListener('click', (e) => {
           e.stopPropagation();
           togglePlayPause();
         });
-
         el.btnFlipLandscape.addEventListener('click', (e) => {
           e.stopPropagation();
           if (window.innerHeight > window.innerWidth) {
@@ -2236,84 +2108,68 @@
             showToast(state.tabPreviewMode ? 'Galaxy Tab A 16:10 베젤 미리보기' : '전체 가로 화면 모드');
           }
         });
-
         el.btnWakeLock.addEventListener('click', (e) => {
           e.stopPropagation();
           toggleWakeLock();
         });
-
         el.btnFullscreen.addEventListener('click', (e) => {
           e.stopPropagation();
           toggleFullscreen();
         });
-
         el.btnOpenSettings.addEventListener('click', (e) => {
           e.stopPropagation();
           openSettingsModal('photos');
         });
-
         el.btnChangeLocation.addEventListener('click', (e) => {
           e.stopPropagation();
           openSettingsModal('weather');
         });
-
         el.btnRefreshWeather.addEventListener('click', (e) => {
           e.stopPropagation();
           fetchWeather();
           showToast('날씨 정보를 새로고침합니다.');
         });
-
         el.btnRetryWeather.addEventListener('click', (e) => {
           e.stopPropagation();
           fetchWeather();
         });
-
         el.btnCloseSettings.addEventListener('click', closeSettingsModal);
         el.settingsModal.addEventListener('click', (e) => {
           if (e.target === el.settingsModal) closeSettingsModal();
         });
-
         // Modal tabs
         document.querySelectorAll('.tab-btn').forEach((btn) => {
           btn.addEventListener('click', () => switchModalTab(btn.getAttribute('data-tab')));
         });
-
         // Google Photos controls
         el.btnSaveClientId.addEventListener('click', () => {
           state.googleClientId = el.googleClientIdInput.value.trim();
           persistPrefs();
           showToast('Google 클라이언트 ID가 저장되었습니다.');
         });
-
         el.btnConnectGooglePhotos.addEventListener('click', handleConnectGooglePhotos);
-
         el.btnOpenPickerAgain.addEventListener('click', () => {
           if (state.googlePickerUri) {
             window.open(state.googlePickerUri, '_blank', 'noopener');
           }
         });
-
         el.btnCancelPolling.addEventListener('click', () => {
           stopGooglePolling();
           setGoogleStatus('구글 포토 선택 대기를 취소했습니다.', false);
         });
-
         el.btnCopyOrigin.addEventListener('click', () => {
           copyTextSafe(el.currentOriginText.textContent || window.location.origin);
         });
-
         // Local photo upload
         el.localPhotoInput.addEventListener('change', (e) => {
           const files = Array.from(e.target.files || []).filter((f) => f.type.startsWith('image/'));
           if (!files.length) return;
-
           const added = files.map((file, i) => ({
             id: `local-${Date.now()}-${i}`,
             src: URL.createObjectURL(file),
             title: file.name.replace(/\.[^.]+$/, ''),
             source: 'local'
           }));
-
           const onlySamples = state.photos.every((p) => p.source === 'sample');
           state.photos = onlySamples ? added : [...added, ...state.photos];
           state.currentIndex = 0;
@@ -2323,7 +2179,6 @@
           showToast(`기기 사진 ${added.length}장을 추가했습니다.`);
           e.target.value = '';
         });
-
         el.btnRestoreSamples.addEventListener('click', () => {
           state.photos = SAMPLE_PHOTOS.slice();
           state.currentIndex = 0;
@@ -2332,15 +2187,12 @@
           renderPhotoThumbGrid();
           showToast('기본 샘플 사진 4장으로 복원했습니다.');
         });
-
         // Weather search
         el.locationSearchForm.addEventListener('submit', (e) => {
           e.preventDefault();
           searchKoreanLocation(el.locationSearchInput.value);
         });
-
         el.btnUseCurrentGps.addEventListener('click', handleUseCurrentGps);
-
         // Display & clock toggles
         el.toggle24Hour.addEventListener('click', () => {
           state.use24Hour = !state.use24Hour;
@@ -2348,7 +2200,6 @@
           updateClock();
           syncDisplaySettingsUI();
         });
-
         el.intervalOptions.querySelectorAll('.interval-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             state.intervalSec = Number(btn.getAttribute('data-sec'));
@@ -2358,7 +2209,6 @@
             showToast(`사진 전환 간격: ${state.intervalSec}초`);
           });
         });
-
         el.toggleKenBurns.addEventListener('click', () => {
           state.kenBurns = !state.kenBurns;
           persistPrefs();
@@ -2366,7 +2216,6 @@
           applyImageClasses(curImg, true);
           syncDisplaySettingsUI();
         });
-
         el.toggleImageFit.addEventListener('click', () => {
           state.imageFit = state.imageFit === 'cover' ? 'contain' : 'cover';
           persistPrefs();
@@ -2374,13 +2223,11 @@
           el.imgB.classList.toggle('fit-contain', state.imageFit === 'contain');
           syncDisplaySettingsUI();
         });
-
         el.brightnessSlider.addEventListener('input', (e) => {
           state.brightness = Number(e.target.value);
           persistPrefs();
           syncDisplaySettingsUI();
         });
-
         el.toggleForceLandscape.addEventListener('click', () => {
           state.forceLandscape = !state.forceLandscape;
           persistPrefs();
@@ -2388,7 +2235,6 @@
           syncDisplaySettingsUI();
           showToast(state.forceLandscape ? '가로모드 자동 고정 켜짐' : '가로모드 자동 고정 꺼짐');
         });
-
         el.landscapeDirOptions.querySelectorAll('.dir-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             state.landscapeDir = btn.getAttribute('data-dir');
@@ -2397,14 +2243,12 @@
             syncDisplaySettingsUI();
           });
         });
-
         el.toggleTabPreview.addEventListener('click', () => {
           state.tabPreviewMode = !state.tabPreviewMode;
           el.appShell.classList.toggle('tab-preview', state.tabPreviewMode);
           applyLandscapeOrientation();
           syncDisplaySettingsUI();
         });
-
         window.addEventListener('resize', applyLandscapeOrientation);
         window.addEventListener('orientationchange', () => {
           applyLandscapeOrientation();
@@ -2413,7 +2257,6 @@
         if (window.visualViewport) {
           window.visualViewport.addEventListener('resize', applyLandscapeOrientation);
         }
-
         // Keyboard shortcuts for convenience
         window.addEventListener('keydown', (e) => {
           if (!el.settingsModal.classList.contains('hidden')) {
@@ -2432,14 +2275,12 @@
           }
         });
       }
-
       function init() {
         el.googleClientIdInput.value = state.googleClientId;
         el.currentOriginText.textContent =
           window.location.origin && window.location.origin !== 'null'
             ? window.location.origin
             : 'https://your-domain.com (로컬 실행 시 http://localhost:8080)';
-
         bindEvents();
         syncDisplaySettingsUI();
         applyLandscapeOrientation();
@@ -2450,7 +2291,6 @@
         revealTopBar();
         refreshIcons();
       }
-
       window.addEventListener('DOMContentLoaded', init);
     })();
   </script>
